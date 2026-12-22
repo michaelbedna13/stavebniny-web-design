@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Unicastav, rekonstrukce bytů</title>
+<meta name="description" content="Rekonstrukce celých bytů, bytových jader a koupelen.">
+<meta property="og:title" content="Unicastav, rekonstrukce bytů">
+<meta property="og:description" content="Rekonstrukce celých bytů, bytových jader a koupelen.">
+<meta property="og:locale" content="cs_CZ">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlVOSUNBU1RBViI+PHBhdGggZmlsbD0iIzE0MTIxMCIgZD0iTTAgMEg4My4yVjEyOEE0NC44IDQ0LjggMCAwIDAgMTI4IDE3Mi44SDEzNi42TDIxOS44IDI1NkgxMjhBMTI4IDEyOCAwIDAgMSAwIDEyOFoiLz48cGF0aCBmaWxsPSIjRDY0MDFCIiBkPSJNMTcyLjggMEgyNTZWMjU2TDE3Mi44IDE3Mi44WiIvPjwvc3ZnPgo=">
+<style>
+@font-face{font-family:Geist;font-weight:400;font-display:swap;src:url(pisma/geist-400.woff2) format("woff2")}
+@font-face{font-family:Geist;font-weight:500;font-display:swap;src:url(pisma/geist-500.woff2) format("woff2")}
+:root{--bila:#fff;--cerna:#141210;--cihla:#D6401B;--plocha:#F4F1EC;--seda:#6B6660;--linka:#D9D5CE;--okraj:clamp(16px,1.9vw,32px);--sekce:clamp(96px,13vw,216px);--mezera:clamp(16px,1.9vw,32px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bila);color:var(--cerna);font:400 17px/1.45 Geist,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}
+h1,h2,h3,b,dt,th{font-weight:500}
+img,svg{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cerna);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skok{position:absolute;left:-999px}.skok:focus{left:12px;top:12px;z-index:20;background:var(--bila);padding:12px}
+.dopl{color:var(--seda)}
+.ukaz .ov{background:#FBE3DB;box-shadow:0 0 0 3px #FBE3DB}
+
+/* mřížka: vlevo název části, vpravo obsah */
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--mezera);padding-inline:var(--okraj)}
+main>section{margin-top:var(--sekce)}
+main>.uvod{margin-top:0}
+h2{grid-column:1/5;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.obsah{grid-column:5/-1}
+
+@media (min-width:821px){#sluzby h2,#ceny h2{padding-top:26px}#postup h2,#dotazy h2{padding-top:18px}}
+
+/* horní lišta */
+.lista{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:32px;height:68px;padding-inline:var(--okraj);background:var(--bila)}
+.male{width:132px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.posun .male{opacity:1;visibility:visible}
+.lista nav{display:flex;gap:clamp(18px,2vw,34px);margin-left:auto}
+.lista a:not(.male){min-height:44px;display:inline-flex;align-items:center}
+.lista .volat{color:var(--cihla);font-weight:500}
+@media (hover:hover){.lista nav a:hover,.radky a:hover{color:var(--cihla)}}
+
+/* úvod */
+.velke{padding:4px var(--okraj) 0}
+.uvod .g{align-items:end;padding-block:clamp(22px,2.4vw,40px)}
+h1{grid-column:1/8;font-size:clamp(1.75rem,2.9vw,3rem);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.akce{grid-column:8/-1;display:flex;justify-content:flex-end;align-items:center;gap:28px}
+.tl{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--cihla);color:var(--bila);font:500 17px/1 Geist,sans-serif;white-space:nowrap;border:0;border-radius:0;cursor:pointer;transition:background-color .15s}
+@media (hover:hover){.tl:hover{background:var(--cerna)}}
+.hlavni img{height:min(56.25vw,86svh);object-fit:cover;object-position:50% 72%}
+
+.veta p{grid-column:1/11;font-size:clamp(1.65rem,3.5vw,3.6rem);line-height:1.14;letter-spacing:-.035em;font-weight:500;text-wrap:pretty}
+.veta2{font-size:clamp(1.45rem,2.2vw,2.2rem);line-height:1.2;letter-spacing:-.025em;font-weight:500;text-wrap:pretty}
+
+/* řádky */
+.radky{border-bottom:1px solid var(--linka)}
+.radky li{display:grid;grid-template-columns:subgrid;grid-template-columns:3fr 4fr auto;gap:6px var(--mezera);align-items:baseline;padding:22px 0;border-top:1px solid var(--linka)}
+.radky h3,.radky tbody th{font-size:clamp(1.4rem,2.2vw,2.2rem);line-height:1.15;letter-spacing:-.03em}
+.sl a{color:var(--cihla);font-weight:500;padding:10px 0;margin:-10px 0}
+.po li{grid-template-columns:3fr 4fr}
+.po h3{font-size:19px;letter-spacing:-.01em}
+.po li{padding:17px 0}
+table{width:100%;border-collapse:collapse}
+tbody th,td{text-align:left;padding:22px 0;border-top:1px solid var(--linka);vertical-align:baseline}
+tbody th{width:43%}td:last-child{text-align:right}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:var(--mezera);margin-top:28px}
+.dva b{display:block}
+
+.ctyri{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4vw,64px) var(--mezera)}
+.ctyri dt{font-size:clamp(1.4rem,2.2vw,2.2rem);line-height:1.15;letter-spacing:-.03em;margin-bottom:10px}
+.ctyri dd{max-width:25em;text-wrap:pretty}
+
+/* před a po: řez pod 45 stupni jako v logu */
+.nad{margin-bottom:clamp(24px,2.6vw,44px);align-items:baseline}
+.rezak{position:relative;container-type:size;height:min(56.25vw,88svh);overflow:hidden;--x:calc(-50cqh + var(--v)*(1cqw + 1cqh))}
+.rezak img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.rezak .novy{--p:calc(-50cqh + var(--v)*(1cqw + 1cqh));clip-path:polygon(calc(var(--p) - 50cqh) 0,300cqw 0,300cqw 100%,calc(var(--p) + 50cqh) 100%)}
+.cara{position:absolute;top:50%;left:calc(-50cqh + var(--v)*(1cqw + 1cqh));width:3px;height:150cqh;margin:-75cqh 0 0 -1.5px;background:var(--bila);transform:rotate(-45deg)}
+.uchyt{position:absolute;top:50%;left:calc(-50cqh + var(--v)*(1cqw + 1cqh));width:56px;height:56px;margin:-28px 0 0 -28px;padding:8px;background:var(--bila);color:var(--cerna)}
+.rezak input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.rezak:has(input:focus-visible) .uchyt{outline:2px solid var(--cerna);outline-offset:3px}
+.popis{padding:14px var(--okraj) 0;color:var(--seda);font-size:16px;max-width:46em}
+
+.lide{grid-column:5/10}
+.mensi{margin-top:24px}
+.detail{grid-column:10/-1}
+
+.dotazy{border-bottom:1px solid var(--linka)}
+.dotazy details{border-top:1px solid var(--linka)}
+.dotazy summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:12px 0;font-size:19px;font-weight:500;letter-spacing:-.01em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.menu{display:none}
+.dotazy summary::after{content:"";flex:none;width:9px;height:9px;margin-right:3px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.dotazy p{padding:0 40px 26px 0;max-width:38em}
+
+/* kontakt */
+#kontakt{background:var(--plocha);padding-block:clamp(64px,8vw,136px)}
+.kt{grid-column:1/6}
+.kt h2{font-size:clamp(1.9rem,3.5vw,3.6rem);line-height:1.08;letter-spacing:-.04em;margin-bottom:20px;text-wrap:balance}
+.kt p+p{margin-top:20px}
+form.obsah{grid-column:7/-1;display:grid;grid-template-columns:1fr 1fr;gap:34px var(--mezera)}
+.cele{grid-column:1/-1}
+.pole input{display:block;width:100%;min-height:48px;padding:0;border:0;border-bottom:1px solid var(--cerna);border-radius:0;background:none;font:400 20px Geist,sans-serif;color:inherit}
+.pole input:focus{outline:0;box-shadow:0 1px 0 var(--cerna)}
+.pole input[aria-invalid]{border-color:var(--cihla);box-shadow:0 1px 0 var(--cihla)}
+label,legend{font-size:16px}
+.chyba{margin-top:8px;font-size:16px;color:#A82F10}
+.volby{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.volby label{position:relative}
+.volby input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.volby span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--cerna)}
+.volby input:checked+span{background:var(--cerna);color:var(--bila)}
+.volby input:focus-visible+span,.soubor input:focus-visible+label{outline:2px solid var(--cerna);outline-offset:3px}
+.soubor{display:flex;align-items:center;gap:20px;position:relative}
+.soubor label{min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid;cursor:pointer;font-size:17px}
+.soubor p,.gdpr{color:var(--seda);font-size:16px}
+.gdpr{margin-top:18px;max-width:32em}
+.stav:not(:empty){margin-top:16px;font-weight:500}
+
+footer.g{padding-block:40px;font-size:16px}
+footer p{grid-column:span 4}
+footer button{background:none;border:0;border-bottom:1px solid;padding:0;min-height:32px;font:inherit;color:inherit;cursor:pointer}
+.spodek{display:none}
+
+@media (max-width:820px){
+  .lista{height:60px;gap:0;justify-content:space-between}
+  .lista>nav{display:none}
+  .lista .volat{display:none!important}
+  .menu{display:block}
+  .menu summary{list-style:none;min-height:44px;display:flex;align-items:center;padding-left:24px;font-weight:500;cursor:pointer}
+  .menu nav{display:block;position:absolute;left:0;right:0;top:100%;padding:4px var(--okraj) 28px;background:var(--bila);border-bottom:1px solid var(--linka)}
+  .menu nav a{display:flex!important;min-height:52px!important;font-size:1.6rem;font-weight:500;letter-spacing:-.03em}
+  .velke{padding-top:0}
+  h1,.akce,h2,.obsah,.veta p,.lide,.kt,form.obsah,.detail{grid-column:1/-1}
+  h2{margin-bottom:22px}
+  .akce{justify-content:flex-start;margin-top:8px}
+  .akce .tl{display:none} /* na mobilu je dole lišta */
+  .hlavni img,.rezak{height:min(118vw,76svh)}
+  .hlavni img{object-position:46% 60%}
+  .rezak img{object-position:46% 60%}
+  .radky li{grid-template-columns:1fr auto;padding:18px 0}
+  .radky li p{grid-column:1/-1;grid-row:2}
+  .detail{margin-top:40px}
+  .nad{margin-bottom:20px}.nad h2{margin-bottom:8px}
+  .kt{margin-bottom:44px}
+  footer.g{padding-bottom:120px;row-gap:22px}
+  footer p{grid-column:1/-1}
+  .spodek{position:fixed;z-index:10;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--bila);font-weight:500;transition:transform .2s}
+  .spodek a{display:flex;align-items:center;justify-content:center;min-height:60px;border-top:1px solid var(--linka)}
+  .spodek a:first-child{background:var(--cihla);border-color:var(--cihla);color:var(--bila)}
+  .u-formulare .spodek{transform:translateY(110%)}
+}
+@media (max-width:560px){
+  .ctyri,form.obsah{grid-template-columns:1fr}
+  .ctyri{gap:32px}
+  .cara{width:2px}
+  table,tbody{display:block}
+  tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--linka);padding:16px 0}
+  tbody th,td{border:0;padding:0;width:auto}
+  tbody th{grid-column:1/-1;margin-bottom:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<a class="skok" href="#obsah">Přejít na obsah</a>
+<header class="lista">
+<a class="male" href="#obsah" aria-label="Unicastav, začátek stránky"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1686.04 272" role="img" aria-label="UNICASTAV"><g transform="translate(0 10)"><path fill="#141210" d="M0 0H57.6V148.48A49.92 49.92 0 0 0 107.52 198.4H145.52L203.12 256H107.52A107.52 107.52 0 0 1 0 148.48Z"/><path fill="#D6401B" d="M160 0H217.6V256L160 198.4Z"/><path fill="#141210" d="M250.6 256V62.74H299.28L301.44 119.35L294.59 117.54Q297.47 95.91 306.31 82.93Q315.14 69.95 328.48 64.18Q341.82 58.41 357.69 58.41Q378.6 58.41 393.2 67.43Q407.81 76.44 415.56 92.85Q423.31 109.25 423.31 131.61V256H369.23V149.63Q369.23 134.13 366.7 123.31Q364.18 112.5 357.69 106.91Q351.2 101.32 339.66 101.32Q322.71 101.32 313.7 113.76Q304.68 126.2 304.68 149.63V256ZM461.74 256V62.74H515.83V256ZM460.66 38.94V-4.33H516.55V38.94ZM640.07 260.33Q610.5 260.33 588.51 247.89Q566.52 235.45 554.26 212.73Q542 190.02 542 159.37Q542 128.72 554.26 106.19Q566.52 83.65 588.51 71.03Q610.5 58.41 640.07 58.41Q665.67 58.41 686.04 67.43Q706.41 76.44 719.03 93.39Q731.65 110.33 734.54 134.13L678.65 136.65Q676.13 118.63 665.85 109.43Q655.57 100.24 640.07 100.24Q619.88 100.24 608.7 115.74Q597.52 131.25 597.52 159.37Q597.52 187.49 608.7 203.18Q619.88 218.86 640.07 218.86Q655.57 218.86 666.03 209.31Q676.49 199.75 678.65 180.28L734.54 182.45Q732.01 206.24 719.57 223.73Q707.14 241.22 686.76 250.77Q666.39 260.33 640.07 260.33ZM816.96 260.33Q787.03 260.33 768.1 246.45Q749.17 232.56 749.17 207.68Q749.17 182.08 765.22 168.2Q781.26 154.32 812.63 147.83L875.01 135.57Q875.01 116.82 866.54 107.27Q858.06 97.71 842.2 97.71Q826.69 97.71 818.04 104.74Q809.39 111.77 806.86 125.48L752.42 122.95Q757.83 91.22 781.08 74.82Q804.34 58.41 842.2 58.41Q885.46 58.41 907.28 78.96Q929.09 99.52 929.09 139.18V205.16Q929.09 213.45 931.8 216.16Q934.5 218.86 939.91 218.86H945.32V256Q942.79 256.72 937.21 257.44Q931.62 258.16 926.21 258.16Q914.67 258.16 904.75 254.2Q894.84 250.23 888.71 240.68Q882.58 231.12 882.58 213.45L887.27 217.06Q883.66 230.04 874.47 239.77Q865.27 249.51 850.67 254.92Q836.07 260.33 816.96 260.33ZM829.94 223.19Q843.28 223.19 853.37 217.96Q863.47 212.73 869.24 202.64Q875.01 192.54 875.01 178.84V169.46L831.02 178.84Q818.04 181.36 811.37 187.31Q804.7 193.26 804.7 202.64Q804.7 212.37 811.19 217.78Q817.68 223.19 829.94 223.19ZM1045.77 260.33Q1014.4 260.33 994.39 251.85Q974.37 243.38 964.28 228.78Q954.18 214.17 952.74 195.06L1007.55 193.26Q1010.07 206.96 1018.72 214.54Q1027.38 222.11 1045.77 222.11Q1060.19 222.11 1067.94 217.24Q1075.69 212.37 1075.69 202.64Q1075.69 196.51 1072.81 192.54Q1069.92 188.57 1061.63 185.51Q1053.34 182.45 1037.11 179.92Q1006.83 174.51 989.7 167.12Q972.57 159.73 965.54 148.37Q958.51 137.01 958.51 120.43Q958.51 92.66 980.14 75.54Q1001.78 58.41 1044.68 58.41Q1073.89 58.41 1092.46 67.06Q1111.03 75.72 1120.58 90.86Q1130.14 106.01 1131.58 124.75L1077.5 126.92Q1077.14 117.9 1073.35 111.05Q1069.56 104.2 1062.35 100.42Q1055.14 96.63 1043.96 96.63Q1029.54 96.63 1021.97 102.58Q1014.4 108.53 1014.4 118.26Q1014.4 125.48 1017.46 129.98Q1020.53 134.49 1028.28 137.37Q1036.03 140.26 1049.01 142.06Q1079.66 146.39 1097.69 153.96Q1115.72 161.53 1123.47 173.25Q1131.22 184.97 1131.22 201.92Q1131.22 230.04 1108.32 245.18Q1085.43 260.33 1045.77 260.33ZM1232.39 256Q1202.46 256 1188.4 242.12Q1174.34 228.24 1174.34 197.95V17.31H1228.42V191.46Q1228.42 205.52 1234.37 210.57Q1240.32 215.62 1252.22 215.62H1279.26V256ZM1143.33 103.12V62.74H1279.26V103.12ZM1360.24 260.33Q1330.31 260.33 1311.38 246.45Q1292.45 232.56 1292.45 207.68Q1292.45 182.08 1308.5 168.2Q1324.54 154.32 1355.91 147.83L1418.29 135.57Q1418.29 116.82 1409.82 107.27Q1401.34 97.71 1385.48 97.71Q1369.97 97.71 1361.32 104.74Q1352.67 111.77 1350.14 125.48L1295.7 122.95Q1301.11 91.22 1324.36 74.82Q1347.62 58.41 1385.48 58.41Q1428.75 58.41 1450.56 78.96Q1472.37 99.52 1472.37 139.18V205.16Q1472.37 213.45 1475.08 216.16Q1477.78 218.86 1483.19 218.86H1488.6V256Q1486.08 256.72 1480.49 257.44Q1474.9 258.16 1469.49 258.16Q1457.95 258.16 1448.04 254.2Q1438.12 250.23 1431.99 240.68Q1425.86 231.12 1425.86 213.45L1430.55 217.06Q1426.94 230.04 1417.75 239.77Q1408.55 249.51 1393.95 254.92Q1379.35 260.33 1360.24 260.33ZM1373.22 223.19Q1386.56 223.19 1396.66 217.96Q1406.75 212.73 1412.52 202.64Q1418.29 192.54 1418.29 178.84V169.46L1374.3 178.84Q1361.32 181.36 1354.65 187.31Q1347.98 193.26 1347.98 202.64Q1347.98 212.37 1354.47 217.78Q1360.96 223.19 1373.22 223.19ZM1552.27 256 1481.6 62.74H1538.21L1584 201.55L1629.43 62.74H1686.04L1615.01 256Z"/></g></svg></a>
+<nav aria-label="Hlavní"><a href="#sluzby">Služby</a><a href="#predapo">Před a po</a><a href="#postup">Postup</a><a href="#ceny">Ceny</a><a href="#onas">O nás</a><a href="#kontakt">Kontakt</a></nav>
+<a class="volat" href="#kontakt">Zavolat</a>
+<details class="menu"><summary>Menu</summary><nav aria-label="Hlavní, mobil"><a href="#sluzby">Služby</a><a href="#predapo">Před a po</a><a href="#postup">Postup</a><a href="#ceny">Ceny</a><a href="#onas">O nás</a><a href="#dotazy">Časté dotazy</a><a href="#kontakt">Kontakt</a></nav></details>
+</header>
+
+<main id="obsah">
+<section class="uvod">
+<div class="velke"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1686.04 272" role="img" aria-label="UNICASTAV"><g transform="translate(0 10)"><path fill="#141210" d="M0 0H57.6V148.48A49.92 49.92 0 0 0 107.52 198.4H145.52L203.12 256H107.52A107.52 107.52 0 0 1 0 148.48Z"/><path fill="#D6401B" d="M160 0H217.6V256L160 198.4Z"/><path fill="#141210" d="M250.6 256V62.74H299.28L301.44 119.35L294.59 117.54Q297.47 95.91 306.31 82.93Q315.14 69.95 328.48 64.18Q341.82 58.41 357.69 58.41Q378.6 58.41 393.2 67.43Q407.81 76.44 415.56 92.85Q423.31 109.25 423.31 131.61V256H369.23V149.63Q369.23 134.13 366.7 123.31Q364.18 112.5 357.69 106.91Q351.2 101.32 339.66 101.32Q322.71 101.32 313.7 113.76Q304.68 126.2 304.68 149.63V256ZM461.74 256V62.74H515.83V256ZM460.66 38.94V-4.33H516.55V38.94ZM640.07 260.33Q610.5 260.33 588.51 247.89Q566.52 235.45 554.26 212.73Q542 190.02 542 159.37Q542 128.72 554.26 106.19Q566.52 83.65 588.51 71.03Q610.5 58.41 640.07 58.41Q665.67 58.41 686.04 67.43Q706.41 76.44 719.03 93.39Q731.65 110.33 734.54 134.13L678.65 136.65Q676.13 118.63 665.85 109.43Q655.57 100.24 640.07 100.24Q619.88 100.24 608.7 115.74Q597.52 131.25 597.52 159.37Q597.52 187.49 608.7 203.18Q619.88 218.86 640.07 218.86Q655.57 218.86 666.03 209.31Q676.49 199.75 678.65 180.28L734.54 182.45Q732.01 206.24 719.57 223.73Q707.14 241.22 686.76 250.77Q666.39 260.33 640.07 260.33ZM816.96 260.33Q787.03 260.33 768.1 246.45Q749.17 232.56 749.17 207.68Q749.17 182.08 765.22 168.2Q781.26 154.32 812.63 147.83L875.01 135.57Q875.01 116.82 866.54 107.27Q858.06 97.71 842.2 97.71Q826.69 97.71 818.04 104.74Q809.39 111.77 806.86 125.48L752.42 122.95Q757.83 91.22 781.08 74.82Q804.34 58.41 842.2 58.41Q885.46 58.41 907.28 78.96Q929.09 99.52 929.09 139.18V205.16Q929.09 213.45 931.8 216.16Q934.5 218.86 939.91 218.86H945.32V256Q942.79 256.72 937.21 257.44Q931.62 258.16 926.21 258.16Q914.67 258.16 904.75 254.2Q894.84 250.23 888.71 240.68Q882.58 231.12 882.58 213.45L887.27 217.06Q883.66 230.04 874.47 239.77Q865.27 249.51 850.67 254.92Q836.07 260.33 816.96 260.33ZM829.94 223.19Q843.28 223.19 853.37 217.96Q863.47 212.73 869.24 202.64Q875.01 192.54 875.01 178.84V169.46L831.02 178.84Q818.04 181.36 811.37 187.31Q804.7 193.26 804.7 202.64Q804.7 212.37 811.19 217.78Q817.68 223.19 829.94 223.19ZM1045.77 260.33Q1014.4 260.33 994.39 251.85Q974.37 243.38 964.28 228.78Q954.18 214.17 952.74 195.06L1007.55 193.26Q1010.07 206.96 1018.72 214.54Q1027.38 222.11 1045.77 222.11Q1060.19 222.11 1067.94 217.24Q1075.69 212.37 1075.69 202.64Q1075.69 196.51 1072.81 192.54Q1069.92 188.57 1061.63 185.51Q1053.34 182.45 1037.11 179.92Q1006.83 174.51 989.7 167.12Q972.57 159.73 965.54 148.37Q958.51 137.01 958.51 120.43Q958.51 92.66 980.14 75.54Q1001.78 58.41 1044.68 58.41Q1073.89 58.41 1092.46 67.06Q1111.03 75.72 1120.58 90.86Q1130.14 106.01 1131.58 124.75L1077.5 126.92Q1077.14 117.9 1073.35 111.05Q1069.56 104.2 1062.35 100.42Q1055.14 96.63 1043.96 96.63Q1029.54 96.63 1021.97 102.58Q1014.4 108.53 1014.4 118.26Q1014.4 125.48 1017.46 129.98Q1020.53 134.49 1028.28 137.37Q1036.03 140.26 1049.01 142.06Q1079.66 146.39 1097.69 153.96Q1115.72 161.53 1123.47 173.25Q1131.22 184.97 1131.22 201.92Q1131.22 230.04 1108.32 245.18Q1085.43 260.33 1045.77 260.33ZM1232.39 256Q1202.46 256 1188.4 242.12Q1174.34 228.24 1174.34 197.95V17.31H1228.42V191.46Q1228.42 205.52 1234.37 210.57Q1240.32 215.62 1252.22 215.62H1279.26V256ZM1143.33 103.12V62.74H1279.26V103.12ZM1360.24 260.33Q1330.31 260.33 1311.38 246.45Q1292.45 232.56 1292.45 207.68Q1292.45 182.08 1308.5 168.2Q1324.54 154.32 1355.91 147.83L1418.29 135.57Q1418.29 116.82 1409.82 107.27Q1401.34 97.71 1385.48 97.71Q1369.97 97.71 1361.32 104.74Q1352.67 111.77 1350.14 125.48L1295.7 122.95Q1301.11 91.22 1324.36 74.82Q1347.62 58.41 1385.48 58.41Q1428.75 58.41 1450.56 78.96Q1472.37 99.52 1472.37 139.18V205.16Q1472.37 213.45 1475.08 216.16Q1477.78 218.86 1483.19 218.86H1488.6V256Q1486.08 256.72 1480.49 257.44Q1474.9 258.16 1469.49 258.16Q1457.95 258.16 1448.04 254.2Q1438.12 250.23 1431.99 240.68Q1425.86 231.12 1425.86 213.45L1430.55 217.06Q1426.94 230.04 1417.75 239.77Q1408.55 249.51 1393.95 254.92Q1379.35 260.33 1360.24 260.33ZM1373.22 223.19Q1386.56 223.19 1396.66 217.96Q1406.75 212.73 1412.52 202.64Q1418.29 192.54 1418.29 178.84V169.46L1374.3 178.84Q1361.32 181.36 1354.65 187.31Q1347.98 193.26 1347.98 202.64Q1347.98 212.37 1354.47 217.78Q1360.96 223.19 1373.22 223.19ZM1552.27 256 1481.6 62.74H1538.21L1584 201.55L1629.43 62.74H1686.04L1615.01 256Z"/></g></svg></div>
+<div class="g"><h1>Rekonstrukce bytů, <span class="ov">od bourání po úklid</span>.</h1>
+<div class="akce"><p><span class="dopl">[DOPLNIT město a okolí]</span></p><a class="tl" href="#kontakt">Poslat fotky bytu</a></div></div>
+<figure class="hlavni"><img src="obrazky/po-2000.webp" srcset="obrazky/po-1100.webp 1100w, obrazky/po-2000.webp 2000w" sizes="(max-width:700px) 160vw, 100vw" width="2000" height="1125" alt="Světlý pokoj po rekonstrukci: dubová podlaha, cihlově červená kuchyňská linka, jídelní stůl a velké okno" fetchpriority="high"><figcaption class="popis">Vizualizace</figcaption></figure>
+</section>
+
+<section class="g veta"><p>Předěláváme celé byty, bytová jádra i koupelny. <span class="ov">Domluvíme řemeslníky, hlídáme termín a byt předáme uklizený.</span> <span class="ov">Celou dobu mluvíte s jedním člověkem.</span></p></section>
+
+<section class="g" id="sluzby">
+<h2>Služby</h2>
+<div class="obsah"><ul class="radky sl">
+<li><h3>Celý byt</h3><p class="ov">Příčky, elektřina, voda, omítky, podlahy, kuchyň i koupelna.</p><a href="#kontakt" data-typ="Celý byt" aria-label="Poptat celý byt">Poptat</a></li>
+<li><h3>Bytové jádro</h3><p class="ov">Staré jádro vybouráme a postavíme nové, i s rozvody.</p><a href="#kontakt" data-typ="Bytové jádro" aria-label="Poptat bytové jádro">Poptat</a></li>
+<li><h3>Koupelna</h3><p class="ov">Obklady, dlažba, sanita, voda, odpady a elektřina.</p><a href="#kontakt" data-typ="Koupelna" aria-label="Poptat koupelnu">Poptat</a></li>
+</ul></div>
+</section>
+
+<section id="predapo">
+<div class="g nad"><h2>Před a po</h2><p class="obsah veta2">Stejný pokoj. Potáhněte řezem.</p></div>
+<div class="rezak" style="--v:50">
+<img class="stary" src="obrazky/pred-2000.webp" srcset="obrazky/pred-1100.webp 1100w, obrazky/pred-2000.webp 2000w" sizes="(max-width:700px) 160vw, 100vw" width="2000" height="1125" loading="lazy" alt="Pokoj před rekonstrukcí: stará kuchyňská linka, opadané obklady a rozebraná cihlová příčka">
+<img class="novy" src="obrazky/po-2000.webp" srcset="obrazky/po-1100.webp 1100w, obrazky/po-2000.webp 2000w" sizes="(max-width:700px) 160vw, 100vw" width="2000" height="1125" loading="lazy" alt="Tentýž pokoj po rekonstrukci">
+<i class="cara" aria-hidden="true"></i>
+<span class="uchyt" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M19 16L11 24L19 32M29 16L37 24L29 32" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span>
+<input type="range" min="0" max="100" value="50" aria-label="Posunout řez mezi stavem před a po rekonstrukci">
+</div>
+<p class="popis">Zatím vizualizace. Nahradí ji fotky hotových bytů, u každého plocha, místo, doba a rozsah.</p>
+</section>
+
+<section class="g" id="jistoty">
+<h2>Na co se můžete spolehnout</h2>
+<dl class="obsah ctyri">
+<div><dt>Cena</dt><dd class="ov">Nabídka je po položkách. Když se něco změní, cenu řekneme předem a počkáme na vaše ano.</dd></div>
+<div><dt>Termín</dt><dd class="ov">Datum předání je ve smlouvě.</dd></div>
+<div><dt>Spojení</dt><dd class="ov">Máte přímé číslo na člověka, který vaši zakázku vede.</dd></div>
+<div><dt>Úklid</dt><dd class="ov">Chodbu a výtah zakryjeme, suť odvážíme průběžně.</dd></div>
+</dl></section>
+
+<section class="g" id="postup">
+<h2>Postup</h2>
+<ol class="obsah radky po">
+<li><h3>Ozvete se</h3><p class="ov">Zavoláte, nebo pošlete pár fotek.</p></li>
+<li><h3>Zaměříme byt</h3><p class="ov">Projdeme s vámi, co zůstane a co bude nové.</p></li>
+<li><h3>Dostanete nabídku</h3><p class="ov">Po položkách, i s tím, co v ceně není.</p></li>
+<li><h3>Podepíšeme smlouvu</h3><p class="ov">Je v ní cena, termín a platby.</p></li>
+<li><h3>Předěláváme</h3><p class="ov">Průběžně vám posíláme fotky ze stavby.</p></li>
+<li><h3>Předáme byt</h3><p class="ov">Co nesedí, sepíšeme a opravíme.</p></li>
+</ol></section>
+
+<section class="g" id="ceny">
+<h2>Ceny</h2>
+<div class="obsah"><table class="radky"><thead class="sr"><tr><th scope="col">Práce</th><th scope="col">Cena</th><th scope="col">Obvyklá doba</th></tr></thead><tbody>
+<tr><th scope="row">Koupelna</th><td>od <span class="dopl">[DOPLNIT]</span> Kč</td><td><span class="dopl">[DOPLNIT]</span> týdnů</td></tr>
+<tr><th scope="row">Bytové jádro</th><td>od <span class="dopl">[DOPLNIT]</span> Kč</td><td><span class="dopl">[DOPLNIT]</span> týdnů</td></tr>
+<tr><th scope="row">Celý byt</th><td>od <span class="dopl">[DOPLNIT]</span> Kč za m²</td><td><span class="dopl">[DOPLNIT]</span> týdnů</td></tr></tbody></table>
+<div class="dva"><p><b>V ceně je</b><span class="dopl">[DOPLNIT]</span></p><p><b>V ceně není</b><span class="dopl">[DOPLNIT]</span></p></div></div>
+</section>
+
+<section class="g" id="onas">
+<h2>O nás</h2>
+<div class="obsah lide"><p class="veta2"><span class="ov">Telefon vám zvedne</span> <span class="dopl">[DOPLNIT jméno]</span>. <span class="ov">Stejný člověk byt zaměří a vede zakázku až do předání.</span></p>
+<p class="mensi"><span class="dopl">[DOPLNIT, kdo další na bytech pracuje a jak popsat rodinnou firmu]</span></p></div>
+<img class="detail" src="obrazky/detail-1000.webp" width="1000" height="1250" loading="lazy" alt="Detail nové kuchyně: cihlově červená dvířka, kamenná deska a dubová police">
+</section>
+
+<section class="g" id="dotazy">
+<h2>Časté dotazy</h2>
+<div class="obsah dotazy">
+<details><summary>Kdy můžete začít?</summary><p><span class="dopl">[DOPLNIT]</span></p></details>
+<details><summary>Kolik je záloha?</summary><p><span class="dopl">[DOPLNIT]</span></p></details>
+<details><summary>Jaká je záruka?</summary><p><span class="dopl">[DOPLNIT]</span></p></details>
+<details><summary>Můžu v bytě během prací bydlet?</summary><p class="ov">U koupelny většinou ano, jen chvíli bez vody. U celého bytu počítejte s tím, že budete bydlet jinde.</p></details>
+<details><summary>Co sousedi a hluk?</summary><p class="ov">Do domu předem vyvěsíme, kdy budou hlučné práce a komu zavolat.</p></details>
+<details><summary>Potřebuju povolení?</summary><p class="ov">Záleží na rozsahu. Když se zasahuje do nosné zdi, bez projektu a povolení to nejde. Změny je potřeba ohlásit i společenství vlastníků nebo družstvu.</p></details>
+</div></section>
+
+<section id="kontakt"><div class="g">
+<div class="kt"><h2>Pošlete pár fotek bytu</h2><p>Stačí z mobilu. <span class="ov">Ozveme se do</span> <span class="dopl">[DOPLNIT]</span> dnů.</p><p><span class="dopl">[DOPLNIT telefon]</span><br><span class="dopl">[DOPLNIT e-mail]</span></p></div>
+<form class="obsah" novalidate>
+<div class="pole"><label for="f-jmeno">Jméno</label><input id="f-jmeno" name="jmeno" autocomplete="name" required data-chyba="Napište, jak vám máme říkat."></div>
+<div class="pole"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" required data-chyba="Napište číslo, na které se můžeme ozvat."></div>
+<div class="pole cele"><label for="f-kde">Kde byt je</label><input id="f-kde" name="lokalita" autocomplete="address-level2" required data-chyba="Stačí město nebo čtvrť."></div>
+<fieldset class="cele"><legend>Co chcete předělat</legend><div class="volby"><label><input type="radio" name="typ" value="Celý byt" checked><span>Celý byt</span></label><label><input type="radio" name="typ" value="Bytové jádro"><span>Bytové jádro</span></label><label><input type="radio" name="typ" value="Koupelna"><span>Koupelna</span></label><label><input type="radio" name="typ" value="Něco jiného"><span>Něco jiného</span></label></div></fieldset>
+<div class="cele soubor"><input id="f-foto" class="sr" name="fotky" type="file" accept="image/*" multiple><label for="f-foto">Přidat fotky</label><p id="f-seznam" aria-live="polite">Nepovinné</p></div>
+<div class="cele"><button class="tl" type="submit">Odeslat poptávku</button><p class="stav" role="status"></p><p class="gdpr">Údaje použijeme jen k odpovědi na poptávku. <span class="dopl">[DOPLNIT zpracování osobních údajů]</span></p></div>
+</form></div></section>
+</main>
+
+<footer class="g"><p>Unicastav<br>Rekonstrukce bytů</p><p><span class="dopl">[DOPLNIT IČO]</span><br><span class="dopl">[DOPLNIT sídlo]</span></p>
+<p class="navrh">Pracovní návrh<br><button type="button" id="poznamky">Ukázat věty k potvrzení</button></p></footer>
+<div class="spodek"><a href="#kontakt">Zavolat</a><a href="#kontakt">Poslat fotky</a></div>
+<script>
+(function () {
+  var d = document, $ = function (s) { return d.querySelector(s); };
+
+  // malé logo v liště, až velké odjede
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (z) { d.body.classList.toggle('posun', !z[0].isIntersecting); }, { rootMargin: '-60px 0px 0px' }).observe($('.velke'));
+  } else d.body.classList.add('posun');
+
+  // řez mezi stavem před a po
+  var r = $('.rezak'), vstup = r.querySelector('input');
+  vstup.addEventListener('input', function () {
+    r.style.setProperty('--v', vstup.value);
+    vstup.setAttribute('aria-valuetext', 'Nový stav odkrytý z ' + (100 - vstup.value) + ' %');
+  });
+
+  // mobilní menu se po výběru nebo klávesou Esc zavře
+  var menu = $('.menu');
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
+  menu.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
+
+  // zvýraznění vět, které musí potvrdit firma
+  $('#poznamky').addEventListener('click', function (e) {
+    e.target.textContent = d.body.classList.toggle('ukaz') ? 'Skrýt věty k potvrzení' : 'Ukázat věty k potvrzení';
+  });
+
+  // odkaz u služby předvybere typ práce
+  d.querySelectorAll('[data-typ]').forEach(function (a) {
+    a.addEventListener('click', function () { $('input[name=typ][value="' + a.dataset.typ + '"]').checked = true; });
+  });
+
+  // spodní lišta na mobilu zmizí, když je vidět formulář
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (z) { d.body.classList.toggle('u-formulare', z[0].isIntersecting); }, { threshold: .08 }).observe($('#kontakt'));
+  }
+
+  // formulář: kontrola polí, zatím nic neodesílá
+  var f = $('form'), stav = f.querySelector('.stav');
+  function zkontroluj(i) {
+    var t = i.value.trim(), ok = i.type === 'tel' ? t.replace(/\D/g, '').length >= 9 : t.length > 1, p = i.parentNode.querySelector('.chyba');
+    if (ok) { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); if (p) p.remove(); return true; }
+    if (!p) { p = d.createElement('p'); p.className = 'chyba'; p.id = i.id + '-ch'; i.after(p); }
+    p.textContent = i.type === 'tel' && t ? 'Číslo má mít aspoň devět číslic.' : i.dataset.chyba;
+    i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', p.id);
+    return false;
+  }
+  // hláška zmizí už při psaní; při opuštění pole by poskočilo tlačítko a klik by minul
+  f.addEventListener('input', function (e) { if (e.target.hasAttribute('aria-invalid')) zkontroluj(e.target); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var spatne = [].filter.call(f.querySelectorAll('[required]'), function (i) { return !zkontroluj(i); });
+    if (spatne.length) { stav.textContent = ''; spatne[0].focus(); return; }
+    stav.textContent = 'Formulář je vyplněný správně. V návrhu se ale nic neodesílá.';
+  });
+  $('#f-foto').addEventListener('change', function (e) {
+    var k = e.target.files.length;
+    $('#f-seznam').textContent = !k ? 'Nepovinné' : k === 1 ? 'Vybraná 1 fotka' : k < 5 ? 'Vybrané ' + k + ' fotky' : 'Vybraných ' + k + ' fotek';
+  });
+})();
+
+</script>
+</body>
+</html>
