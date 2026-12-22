@@ -1,0 +1,23 @@
+{
+  "_popis": "p papír, a tmavý díl a text, b druhý díl loga, z zadní strana, t text na ní, c druhý díl loga na ní, w pozadí webu, wa text webu, wb tlačítka, k kuchyň na obrázku (w, wa, wb, k jen když se liší)",
+  "Cihla s další barvou": [
+    {"id": "obloha", "nazev": "Světle modrá", "p": "#FFFFFF", "a": "#141210", "b": "#B33A1C", "z": "#C7DBE5", "t": "#141210", "c": "#B33A1C", "k": "#9FBFCE", "co": "Cihla proti obloze. Svěží a čistá, cihlová na ní hodně vynikne."},
+    {"id": "maslo", "nazev": "Máslová", "p": "#FFFFFF", "a": "#141210", "b": "#B33A1C", "z": "#F3DB95", "t": "#141210", "c": "#B33A1C", "k": "#E9CB78", "co": "Veselá a teplá. Na dálku nejvíc vidět ze světlých."},
+    {"id": "salvej", "nazev": "Šalvějová", "p": "#FFFFFF", "a": "#141210", "b": "#B33A1C", "z": "#C6CFB6", "t": "#141210", "c": "#A83317", "k": "#94A181", "co": "Tlumená zelená, jaká se dává do kuchyní. Klidná, ale teď dost v módě."},
+    {"id": "lila", "nazev": "Lila", "p": "#FFFFFF", "a": "#141210", "b": "#B33A1C", "z": "#DACDE6", "t": "#141210", "c": "#B33A1C", "k": "#B9A5CC", "co": "U stavební firmy ji nečeká nikdo. Zapamatovatelná, ale někomu bude vadit."},
+    {"id": "kakao", "nazev": "Kakaová", "p": "#FFFFFF", "a": "#3D251B", "b": "#BF4A28", "z": "#3D251B", "t": "#F8EFE6", "c": "#E88D68", "co": "Hnědá místo černé. Celé to zteplá a změkne, pořád je to cihla."},
+    {"id": "ton", "nazev": "Cihla v cihle", "p": "#FFFFFF", "a": "#7A2614", "b": "#D9683F", "z": "#B33A1C", "t": "#FFFFFF", "c": "#F5BFA6", "wb": "#B33A1C", "k": "#C9552E", "co": "Žádná černá, jen dvě cihlové. Jednobarevná, v malém logu se díly liší míň."}
+  ],
+  "Bez cihly": [
+    {"id": "vykres", "nazev": "Výkresová modrá", "p": "#FFFFFF", "a": "#1C378A", "b": "#5C8BE2", "z": "#1C378A", "t": "#FFFFFF", "c": "#A3C1F7", "wb": "#1C378A", "k": "#2A4694", "co": "Barva starých stavebních výkresů. Přesná a důvěryhodná, ale chladnější."},
+    {"id": "lahev", "nazev": "Lahvová a růžová", "p": "#FFFFFF", "a": "#1D4635", "b": "#D66E5C", "z": "#F3CFC4", "t": "#1D4635", "c": "#C24C39", "wb": "#1D4635", "k": "#2E5E4A", "co": "Zelená kuchyň a růžová zeď. Nejvíc připomíná hotový byt."},
+    {"id": "petrol", "nazev": "Petrolejová a meruňková", "p": "#FFFFFF", "a": "#0D484D", "b": "#D97440", "z": "#0D484D", "t": "#F5F2EA", "c": "#F2A577", "wb": "#0D484D", "k": "#1F5F64", "co": "Klidná a dospělá. Blíž k modré s oranžovou, které se chceme vyhnout."},
+    {"id": "okr", "nazev": "Okrová a černá", "p": "#FFFFFF", "a": "#141210", "b": "#B67A10", "z": "#E4AE3B", "t": "#141210", "c": "#7C4A00", "wb": "#141210", "k": "#D39D30", "co": "Barva starých fasád. Na autě výrazná, ale může připomenout stroje."},
+    {"id": "svestka", "nazev": "Švestková", "p": "#FFFFFF", "a": "#47233A", "b": "#C25B78", "z": "#47233A", "t": "#F8ECEF", "c": "#EE9DB2", "wb": "#47233A", "k": "#7B4460", "co": "Elegantní a svoje. Víc studio než stavební firma."},
+    {"id": "seda", "nazev": "Černá a šedá", "p": "#FFFFFF", "a": "#141210", "b": "#8D887F", "z": "#141210", "t": "#FFFFFF", "c": "#A8A297", "wb": "#141210", "k": "#D9D4CA", "co": "Úplně nejčistší. Barvu nechává fotkám, takže bez dobrých fotek bude studená."}
+  ],
+  "Z minula pro srovnání": [
+    {"id": "taska", "nazev": "Pálená taška", "p": "#FFFFFF", "a": "#141210", "b": "#B33A1C", "z": "#B33A1C", "t": "#FFFFFF", "c": "#141210", "co": "Samotná cihla bez další barvy."},
+    {"id": "omitka", "nazev": "Růžová omítka", "p": "#FFFFFF", "a": "#1C1412", "b": "#B33A1C", "z": "#EBCDBD", "t": "#1C1412", "c": "#B33A1C", "co": "Můj tip z minula."}
+  ]
+}
