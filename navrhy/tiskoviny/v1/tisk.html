@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Tiskoviny, zdroj pro PDF</title>
+<style>
+@font-face{font-family:Geist;font-weight:400;src:url(pisma/geist-400.woff2)}
+@font-face{font-family:Geist;font-weight:500;src:url(pisma/geist-500.woff2)}
+@page karta{size:96mm 56mm;margin:0}@page list{size:216mm 303mm;margin:0}
+:root{--cerna:#141210;--cihla:#D6401B;--seda:#6B6660;--linka:#141210}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 7.6pt/1.4 Geist;color:var(--cerna);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+svg{display:block}b{font-weight:500}
+/* vizitka 90 × 50 mm, kolem 3 mm na ořez; .o je plocha po oříznutí */
+.k{page:karta;position:relative;width:96mm;height:56mm;overflow:hidden;background:#fff;break-after:page}
+.o{position:absolute;left:3mm;top:3mm;width:90mm;height:50mm}
+.o>*{position:absolute}
+.tel{font-size:15pt;line-height:1.1;letter-spacing:-.035em;font-weight:500}
+.jm{font-size:9.5pt;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.cih{background:var(--cihla);color:#fff}
+.cer{background:var(--cerna);color:#fff}
+/* oznámení A4, kolem 3 mm na ořez */
+.a4{page:list;position:relative;width:216mm;height:303mm;overflow:hidden;background:#fff;font-size:14pt;line-height:1.35}
+.a4 .p{position:absolute;left:3mm;top:3mm;width:210mm;height:297mm;padding:15mm}
+.a4 h1{font-weight:500;font-size:57pt;line-height:1;letter-spacing:-.045em;margin-top:15mm}
+.a4 .uvod{font-size:17pt;line-height:1.3;letter-spacing:-.015em;margin-top:8mm;max-width:150mm}
+.a4 dl{position:absolute;left:15mm;right:15mm;top:133mm}
+.a4 dl div{display:grid;grid-template-columns:60mm 1fr;border-top:.25mm solid #141210;height:17.5mm;padding-top:3mm}
+.a4 dl div:last-child{border-bottom:.25mm solid #141210}
+.a4 dt{font-weight:500;letter-spacing:-.01em}
+.a4 dd{display:flex;gap:6mm;color:var(--seda)}.a4 dd span{flex:1}
+.a4 .dole{position:absolute;left:-3mm;right:-3mm;bottom:-3mm;height:67mm;background:var(--cihla);color:#fff;padding:12mm 18mm}
+.a4 .dole p{font-size:14pt}.a4 .dole .t{font-size:43pt;font-weight:500;letter-spacing:-.045em;line-height:1.1;margin-top:1mm}
+.a4 .dole small{position:absolute;left:18mm;bottom:12mm;font-size:12pt}
+</style></head><body>
+<!-- A Velké jméno -->
+<section class="k" id="a1"><div class="o"><div style="left:5mm;top:5mm;width:80mm">{{LOGO}}</div><p style="left:5mm;bottom:4.6mm" class="jm">Rekonstrukce bytů</p></div></section>
+<section class="k" id="a2"><div class="o"><p class="jm" style="left:5mm;top:4.4mm">[DOPLNIT jméno]</p><p class="tel" style="left:5mm;bottom:12.6mm">[DOPLNIT telefon]</p><p style="left:5mm;bottom:4.6mm">[DOPLNIT e-mail]</p><p style="right:5mm;bottom:4.6mm;text-align:right">[DOPLNIT web]</p></div></section>
+<!-- B Roh -->
+<section class="k" id="b1"><svg style="position:absolute;left:0;top:0" width="96mm" height="56mm" viewBox="-3 -3 96 56"><g transform="translate(11.5 -44.6) scale(.3078)">{{U}}</g></svg></section>
+<section class="k cih" id="b2"><div class="o"><div style="left:5mm;top:5mm;width:27mm">{{LOGOB}}</div><p class="jm" style="right:5mm;top:4.2mm;text-align:right">[DOPLNIT jméno]</p><p class="tel" style="left:5mm;bottom:12.6mm">[DOPLNIT telefon]</p><p style="left:5mm;bottom:4.6mm">[DOPLNIT e-mail]</p><p style="right:5mm;bottom:4.6mm;text-align:right">Rekonstrukce bytů</p></div></section>
+<!-- C Metr -->
+<section class="k" id="c1"><div class="o"><div style="left:5mm;top:5mm;width:40mm">{{LOGO}}</div><p class="jm" style="right:5mm;top:4.2mm;text-align:right">Rekonstrukce<br>bytů</p></div><svg style="position:absolute;left:0;top:0" width="96mm" height="56mm" viewBox="-3 -3 96 56">{{METR}}</svg></section>
+<section class="k cer" id="c2"><div class="o"><p class="jm" style="left:5mm;top:4.4mm">[DOPLNIT jméno]</p><p class="tel" style="left:5mm;bottom:12.6mm">[DOPLNIT telefon]</p><p style="left:5mm;bottom:4.6mm">[DOPLNIT e-mail]</p><p style="right:5mm;bottom:4.6mm;text-align:right">[DOPLNIT web]</p></div></section>
+<!-- Oznámení pro sousedy -->
+<section class="a4" id="oz"><div class="p"><div style="width:44mm">{{LOGO}}</div>
+<h1>Předěláváme byt<br>ve vašem domě</h1>
+<p class="uvod">Omlouváme se za hluk. Tady je, kdy s ním počítat a komu zavolat, když vám něco vadí.</p>
+<dl><div><dt>Byt a patro</dt><dd></dd></div><div><dt>Pracujeme</dt><dd><span>od</span><span>do</span></dd></div><div><dt>Nejvíc hluku</dt><dd></dd></div><div><dt>Hlučíme jen mezi</dt><dd><span>od</span><span>do</span></dd></div><div><dt>Zavřeme vodu</dt><dd></dd></div></dl>
+<div class="dole"><p>Vadí vám něco? Zavolejte.</p><p class="t">[DOPLNIT telefon]</p><small>[DOPLNIT jméno], vede tuhle zakázku</small></div></div></section>
+</body></html>
