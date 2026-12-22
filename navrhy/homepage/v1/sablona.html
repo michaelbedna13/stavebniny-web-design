@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{NAZEV}}, rekonstrukce bytů</title>
+<meta name="description" content="Rekonstrukce celých bytů, bytových jader a koupelen. {{LOKALITA}}.">
+<meta property="og:title" content="{{NAZEV}}, rekonstrukce bytů">
+<meta property="og:description" content="Rekonstrukce celých bytů, bytových jader a koupelen.">
+<meta property="og:locale" content="cs_CZ">
+<!-- og:image doplnit, až bude doména: potřebuje celou adresu -->
+<link rel="icon" href="{{FAVICON}}">
+<style>
+{{PISMA}}
+{{PROMENNE}}
+{{STYL}}
+</style>
+</head>
+<body>
+<a class="skok" href="#obsah">Přejít na obsah</a>
+<div class="navrh"><p>Pracovní návrh. Tečkovaně podtržené věty musí nejdřív potvrdit firma.</p><button type="button" id="poznamky">Skrýt podtržení</button></div>
+<header class="hlava"><div class="obal">
+<a class="logo" href="#obsah" aria-label="{{NAZEV}}, začátek stránky">{{LOGO}}</a>
+<nav aria-label="Hlavní"><a href="#sluzby">Služby</a><a href="#realizace">Hotové byty</a><a href="#postup">Postup</a><a href="#ceny">Ceny</a><a href="#onas">O nás</a></nav>
+<a class="tl" href="{{TEL_ODKAZ}}">{{TELEFON}}</a>
+<details class="menu"><summary>Menu</summary><nav aria-label="Hlavní, mobil"><a href="#sluzby">Služby</a><a href="#realizace">Hotové byty</a><a href="#postup">Postup</a><a href="#ceny">Ceny</a><a href="#onas">O nás</a><a href="#dotazy">Časté dotazy</a><a href="#kontakt">Kontakt</a></nav></details>
+</div></header>
+
+<main id="obsah">
+<section class="uvod">
+<div class="obal"><h1>Předěláváme byty, <span class="ov">od bourání po úklid</span>.</h1>
+<div class="pod"><p>Celé byty, bytová jádra a koupelny. {{LOKALITA}}.</p>
+<div class="akce"><a class="tl" href="{{TEL_ODKAZ}}">Zavolat</a><a class="tl dva" href="#kontakt">Poslat fotky bytu</a></div></div></div>
+<div class="rezak" style="--v:32">
+<div class="vrstva stary">{{PRED}}</div>
+<div class="vrstva novy">{{PO}}</div>
+<span class="stitek st-pred">Před</span><span class="stitek n st-po">Po</span>
+<span class="uchyt" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 14L8 24L18 34M30 14L40 24L30 34" fill="none" stroke="currentColor" stroke-width="4"/></svg></span>
+<input type="range" min="0" max="100" value="32" step="1" aria-label="Posunout řez mezi stavem před a po rekonstrukci">
+</div>
+<p class="obal popis">Potáhněte řezem a byt se předělá. Co je černé, stálo. Co je cihlové, je nové. Koupelna se tu zvětší skoro dvakrát. Byt je vymyšlený, plochy odpovídají kresbě.</p>
+</section>
+
+<section class="obal obavy">
+<h2>Čtyři věci, kterých se lidé u rekonstrukce bojí</h2>
+<dl>
+<div><dt>Prodraží se to.</dt><dd><span class="ov">Nabídku dostanete po položkách. Když se cestou něco změní, řekneme vám cenu předem a počkáme na vaše ano.</span></dd></div>
+<div><dt>Protáhne se to.</dt><dd><span class="ov">Termín předání je ve smlouvě.</span> [DOPLNIT, co platí, když se nestihne]</dd></div>
+<div><dt>Přestanou brát telefon.</dt><dd><span class="ov">Vaši zakázku vede jeden člověk a máte na něj přímé číslo.</span></dd></div>
+<div><dt>Zůstane po nich nepořádek.</dt><dd><span class="ov">Chodbu a výtah zakryjeme, suť odvážíme průběžně a byt předáme uklizený.</span></dd></div>
+</dl></section>
+
+<section class="omitka" id="sluzby"><div class="obal">
+<div class="hl"><h2>Co předěláme</h2><p>Cihlová ukazuje, kde se bude pracovat. [OVĚŘIT rozsah služeb]</p></div>
+<ul class="sluzby">
+<li>{{R_BYT}}<h3>Celý byt</h3><p><span class="ov">Příčky, elektřina, voda, omítky, podlahy, kuchyň i koupelna. Řemeslníky domlouváme my.</span></p><a href="#kontakt" data-typ="Celý byt">Poptat celý byt</a></li>
+<li>{{R_JADRO}}<h3>Bytové jádro</h3><p><span class="ov">Staré jádro vybouráme a postavíme zděné nebo sádrokartonové. S novými rozvody a kuchyní.</span></p><a href="#kontakt" data-typ="Bytové jádro">Poptat jádro</a></li>
+<li>{{R_KOUPELNA}}<h3>Koupelna</h3><p><span class="ov">Obklady, dlažba, sanita, voda, odpady a elektřina. Na dobu bez koupelny se domluvíme předem.</span></p><a href="#kontakt" data-typ="Koupelna">Poptat koupelnu</a></li>
+</ul></div></section>
+
+<section class="obal" id="realizace">
+<div class="hl"><h2>Hotové byty</h2><p>U každého bytu najdete plochu, místo, dobu a co všechno se dělalo.</p></div>
+<div class="byty">
+<article class="byt velky"><div class="foto"><span>[DOPLNIT fotku před]</span><span>[DOPLNIT fotku po]</span></div><div><h3>[DOPLNIT ulice nebo čtvrť]</h3><dl><div><dt>Plocha</dt><dd>[DOPLNIT] m²</dd></div><div><dt>Dispozice</dt><dd>[DOPLNIT]</dd></div><div><dt>Doba</dt><dd>[DOPLNIT] týdnů</dd></div><div><dt>Rozsah</dt><dd>[DOPLNIT]</dd></div></dl></div></article>
+<article class="byt"><div class="foto"><span>[DOPLNIT fotku před]</span><span>[DOPLNIT fotku po]</span></div><h3>[DOPLNIT koupelna]</h3><p>[DOPLNIT] m², [DOPLNIT] týdnů</p></article>
+<article class="byt"><div class="foto"><span>[DOPLNIT fotku před]</span><span>[DOPLNIT fotku po]</span></div><h3>[DOPLNIT bytové jádro]</h3><p>[DOPLNIT] m², [DOPLNIT] týdnů</p></article>
+</div></section>
+
+<section class="cerna" id="postup"><div class="obal">
+<div class="hl"><h2>Jak to půjde za sebou</h2><p>U každého kroku je napsané, jak dlouho trvá.</p></div>
+<ol class="kroky">
+<li><span class="cas">[DOPLNIT]</span><h3>Ozvete se</h3><p class="ov">Zavoláte, nebo pošlete pár fotek a napíšete, co chcete změnit.</p></li>
+<li><span class="cas">[DOPLNIT]</span><h3>Zaměříme byt</h3><p class="ov">Přijdeme, změříme ho a projdeme s vámi, co zůstane a co bude nové.</p></li>
+<li><span class="cas">[DOPLNIT]</span><h3>Dostanete nabídku</h3><p class="ov">Po položkách, i s tím, co v ceně není.</p></li>
+<li><span class="cas">[DOPLNIT]</span><h3>Podepíšeme smlouvu</h3><p class="ov">Je v ní cena, termín předání a platby.</p></li>
+<li class="hlavni"><span class="cas">[DOPLNIT]</span><h3>Předěláváme</h3><p class="ov">Průběžně vám posíláme fotky a hlásíme, co je hotové.</p></li>
+<li><span class="cas">[DOPLNIT]</span><h3>Předáme byt</h3><p class="ov">Projdeme ho spolu. Co nesedí, sepíšeme a opravíme.</p></li>
+</ol></div></section>
+
+<section class="obal" id="ceny">
+<div class="hl"><h2>Kolik to stojí</h2><p><span class="ov">Přesnou cenu řekneme po zaměření.</span> Orientačně počítejte s tímhle:</p></div>
+<table><thead><tr><th scope="col">Práce</th><th scope="col">Cena</th><th scope="col">Obvyklá doba</th></tr></thead><tbody>
+<tr><th scope="row">Koupelna</th><td>od [DOPLNIT] Kč</td><td>[DOPLNIT] týdnů</td></tr>
+<tr><th scope="row">Bytové jádro</th><td>od [DOPLNIT] Kč</td><td>[DOPLNIT] týdnů</td></tr>
+<tr><th scope="row">Celý byt</th><td>od [DOPLNIT] Kč za m²</td><td>[DOPLNIT] týdnů</td></tr></tbody></table>
+<div class="vcene"><div><h3>V ceně je</h3><p>[DOPLNIT, například práce, základní materiál, odvoz suti, závěrečný úklid]</p></div><div><h3>V ceně není</h3><p>[DOPLNIT, například obklady, sanita, kuchyňská linka, projekt]</p></div></div>
+</section>
+
+<section class="obal" id="onas"><div class="onas">
+<div class="ram"><i></i><i></i><i></i><i></i><span>[DOPLNIT fotku lidí, kteří u vás budou pracovat]</span></div>
+<div><h2>S kým budete mluvit</h2><p><b>{{KONTAKTNI_OSOBA}}</b> <span class="ov">bere telefon, dělá zaměření a vede zakázku až do předání.</span></p><p>[DOPLNIT, kdo další na bytech pracuje]</p><p>[DOPLNIT, jak popsat vztah k rodinné stavební firmě]</p></div>
+</div></section>
+
+<section class="obal" id="dotazy"><div class="hl"><h2>Časté dotazy</h2></div>
+<div class="dotazy">
+<details><summary>Kdy můžete začít?</summary><p>[DOPLNIT obvyklou čekací dobu]</p></details>
+<details><summary>Kolik je záloha?</summary><p>[DOPLNIT zálohu a kdy se platí zbytek]</p></details>
+<details><summary>Jaká je záruka?</summary><p>[DOPLNIT záruku na práci a na materiál]</p></details>
+<details><summary>Můžu v bytě během prací bydlet?</summary><p class="ov">U koupelny většinou ano, jen chvíli bez vody. U celého bytu počítejte s tím, že budete bydlet jinde.</p></details>
+<details><summary>Co sousedi a hluk?</summary><p class="ov">Do domu předem vyvěsíme, kdy budou hlučné práce a komu zavolat.</p></details>
+<details><summary>Potřebuju povolení?</summary><p class="ov">Záleží na rozsahu. Jakmile se zasahuje do nosné zdi, bez projektu a povolení to nejde. Změny je potřeba ohlásit i společenství vlastníků nebo družstvu. Řekneme vám to při zaměření.</p></details>
+</div></section>
+
+<section id="kontakt" class="kontakt"><div class="obal">
+<div class="kt"><h2>Pošlete pár fotek bytu</h2><p>Stačí z mobilu. <span class="ov">Ozveme se do [DOPLNIT] dnů</span> a řekneme, jestli a kdy se do toho můžeme pustit.</p>
+<p class="cislo"><a href="{{TEL_ODKAZ}}">{{TELEFON}}</a></p><p>{{EMAIL}}</p></div>
+<form novalidate>
+<div class="pole"><label for="f-jmeno">Jméno</label><input id="f-jmeno" name="jmeno" autocomplete="name" required data-chyba="Napište, jak vám máme říkat."></div>
+<div class="pole"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required data-chyba="Napište číslo, na které se můžeme ozvat."></div>
+<div class="pole cele"><label for="f-kde">Kde byt je</label><input id="f-kde" name="lokalita" autocomplete="address-level2" required data-chyba="Stačí město nebo čtvrť."></div>
+<fieldset class="cele"><legend>Co chcete předělat</legend><div class="volby"><label><input type="radio" name="typ" value="Celý byt" checked><span>Celý byt</span></label><label><input type="radio" name="typ" value="Bytové jádro"><span>Bytové jádro</span></label><label><input type="radio" name="typ" value="Koupelna"><span>Koupelna</span></label><label><input type="radio" name="typ" value="Něco jiného"><span>Něco jiného</span></label></div></fieldset>
+<div class="pole cele soubor"><b>Fotky bytu <small>nepovinné</small></b><input id="f-foto" class="sr" name="fotky" type="file" accept="image/*" multiple><label class="tl dva" for="f-foto">Vybrat fotky</label><p id="f-seznam" aria-live="polite">Zatím žádná fotka</p></div>
+<div class="cele"><button class="tl" type="submit">Odeslat poptávku</button><p class="gdpr">Údaje použijeme jen k odpovědi na poptávku. [DOPLNIT odkaz na zpracování osobních údajů]</p><p class="stav" role="status"></p></div>
+</form></div></section>
+</main>
+
+<footer><div class="obal">
+<div class="logo">{{LOGOI}}</div>
+<p>Rekonstrukce bytů<br>{{LOKALITA}}</p><p>{{TELEFON}}<br>{{EMAIL}}</p><p>{{ICO}}<br>{{SIDLO}}</p></div></footer>
+
+<div class="spodek"><a class="tl" href="{{TEL_ODKAZ}}">Zavolat</a><a class="tl dva" href="#kontakt">Poslat fotky</a></div>
+<script>
+{{SKRIPT}}
+</script>
+</body>
+</html>
