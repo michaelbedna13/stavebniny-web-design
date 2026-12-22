@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Další směry loga, v2</title>
+<meta name="description" content="Pracovní návrh: devět dalších směrů loga, vzorník písem a skládačka.">
+<link rel="icon" href="{{FAVICON}}">
+<style>
+{{PISMA_CSS}}
+{{FONTFACE}}
+:root{--papir:#FBF7EE;--ink:#1F1B16;--cihla:#AD4322;--linka:1.5px solid var(--ink);--okraj:clamp(16px,4vw,56px);--mezera:clamp(12px,1.6vw,24px);
+--text:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papir);color:var(--ink);font:400 17px/1.55 var(--text)}
+svg{display:block;width:100%;height:auto}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}
+h1,h2{text-wrap:balance;letter-spacing:-.03em;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cihla);outline-offset:3px}
+.lista{position:sticky;top:0;z-index:5;background:var(--papir);border-bottom:var(--linka);overflow-x:auto;scrollbar-width:none}
+.lista div{display:flex;gap:6px;padding-inline:calc(var(--okraj) - 10px);min-height:56px;align-items:center;max-width:1440px;margin:auto}
+.lista a{padding:0 10px;min-height:44px;display:inline-flex;align-items:center;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}
+.lista a:hover{color:var(--cihla)}
+.lista a.vic{margin-left:auto}
+main,.uvod{max-width:1440px;margin-inline:auto;padding-inline:var(--okraj)}
+.uvod{padding-block:clamp(36px,6vw,84px) clamp(24px,3vw,44px)}
+h1{font-size:clamp(36px,6vw,84px);line-height:1}
+.uvod p{max-width:60ch;margin-top:1.2em;font-size:clamp(17px,1.4vw,20px)}
+.uvod p a{color:var(--cihla);text-underline-offset:.2em}
+.prehled{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.prehled a{display:grid;grid-template-rows:auto 1fr;align-items:center;gap:12px;padding:16px clamp(16px,3vw,44px) clamp(28px,4vw,56px);aspect-ratio:3/2;text-decoration:none}
+.prehled span{font-weight:600;margin-left:calc(16px - clamp(16px,3vw,44px))}
+.prehled a:hover span{text-decoration:underline;text-underline-offset:.2em}
+.prehled svg{max-height:150px}
+
+.smer{padding-top:clamp(72px,9vw,136px)}
+.hlava{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4em clamp(20px,4vw,64px)}
+h2{font-size:clamp(34px,4.6vw,64px);line-height:1.05}
+.veta{font-size:clamp(19px,1.9vw,26px);line-height:1.35;flex:1 1 320px;max-width:44ch}
+.velke{margin-top:clamp(20px,2.6vw,36px);background:var(--bg);display:grid;place-items:center;min-height:min(44vw,560px);padding:clamp(28px,5vw,72px) 7%}
+.velke svg{max-height:340px}
+.dvojice{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--mezera) clamp(24px,3.4vw,56px);margin-top:var(--mezera)}
+.ukazka-plocha{background:var(--bg);overflow:hidden}
+.uk-d,.uk-h,.uk-i,.uk-j,.uk-k{padding:clamp(16px,4vw,56px)}
+.uk-h{padding-block:clamp(40px,9vw,130px)}
+figcaption{margin-top:10px;font-size:16px}
+.popis{display:flex;flex-direction:column;gap:1em}
+.ikony{display:flex;align-items:flex-end;gap:24px;margin-top:auto;padding-top:12px;font:500 14px/1 var(--mono)}
+.ikony div{display:grid;gap:9px;background:var(--bg);padding:0}
+.v96{padding:14px!important}.v96 svg{width:96px}.ikony .v32,.ikony .v16{background:none}.v32 svg{width:32px;background:var(--bg)}.v16 svg{width:16px;background:var(--bg)}
+.mono{grid-template-columns:1fr 1fr;gap:var(--mezera)}
+.mono>div{display:grid;place-items:center;padding:clamp(20px,4vw,60px) clamp(18px,6vw,90px)}
+.mono svg{max-height:110px}
+.bila{background:#fff}
+.cvak{display:block;width:100%;aspect-ratio:1200/620;border:0;background:#1F1B16;color:#F3ECDD;position:relative;padding:0;transition:background-color .12s}
+.cvak>span:not(.stav){position:absolute;inset:0;display:grid;place-items:center}
+.cvak svg{width:clamp(110px,18vw,230px)}
+.cvak .stav{position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(10px,1.6vw,20px);font-size:clamp(28px,4vw,56px);font-family:P03;letter-spacing:-.03em;line-height:1.1}
+.cvak .stav .zap{position:absolute;left:0;bottom:0}.cvak .zap{visibility:hidden}.cvak[aria-pressed=true]{background:#F2B632;color:#1F1B16}
+.cvak[aria-pressed=true] .zap{visibility:visible}.cvak[aria-pressed=true] .vyp{visibility:hidden}
+
+.pismena,.sklad{padding-top:clamp(80px,10vw,150px)}
+.pismena>p,.sklad>p{max-width:62ch;margin-top:1em}
+.vzornik{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:0 clamp(24px,3vw,48px);margin-top:clamp(20px,3vw,40px)}
+.vzornik li{border-top:var(--linka);padding:12px 0 22px;min-width:0}
+.vzornik button{display:flex;align-items:baseline;gap:14px;width:100%;background:none;border:0;padding:6px 0;text-align:left;min-height:64px}
+.vzornik button:hover .ukazka{color:var(--cihla)}
+.cislo{font:500 15px/1 var(--mono)}
+.ukazka{font-size:clamp(38px,3.7vw,52px);line-height:1.15;white-space:nowrap}
+.kun{font-size:21px;line-height:1.4}
+.vzornik li>p:last-child{font-size:16px;margin-top:4px}
+
+.stul{margin-top:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr);border:var(--linka);background:#fff}
+.ovl{padding:clamp(16px,2vw,28px);display:grid;gap:22px;align-content:start;border-right:var(--linka)}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend,.pole>span{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.znacky{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.znacky button{border:1.5px solid transparent;background:var(--papir);padding:7px;aspect-ratio:1;display:grid;place-items:center;min-width:0;--bg:#FBF7EE;--p:#1F1B16;--s:#C8502B;--t:#CFC3AE}
+.znacky button[aria-pressed=true],.barvy button[aria-pressed=true],.seg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.barvy{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.barvy button{border:1.5px solid #cfc7b8;height:46px;padding:0;display:grid;grid-template-columns:2fr 1fr 1fr;overflow:hidden}
+.barvy i{height:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid #cfc7b8;background:none;min-height:44px;padding:0 13px;white-space:nowrap;font-weight:600}
+.pole input,.pole select{width:100%;height:48px;border:1.5px solid var(--ink);border-radius:0;background:#fff;padding:0 12px;font-size:17px}
+.michat{border:0;background:var(--ink);color:var(--papir);min-height:48px;padding:0 20px;font-weight:600;white-space:nowrap}
+.michat:hover{background:#3a332a}
+.nahled{display:grid;grid-template-rows:1fr auto auto;min-width:0}
+.n1{background:var(--bg);color:var(--p);display:grid;place-items:center;min-height:clamp(260px,34vw,460px);padding:24px 6%;overflow:hidden;min-width:0}
+.logo{display:flex;align-items:center;gap:.32em;white-space:nowrap;line-height:1;font-size:60px}
+.logo.pod{flex-direction:column;gap:.3em}
+.logo svg{width:1.25em;flex:none}.logo.pod svg{width:2.6em}
+.logo.bez svg{display:none}
+.n2{display:grid;grid-template-columns:1fr 1fr}
+.n2>div{display:grid;place-items:center;padding:clamp(18px,3vw,40px) 6%;min-height:170px;overflow:hidden;min-width:0}
+.n2 .tma{--bg:#1F1B16;--p:#F3ECDD;background:#1F1B16;color:#F3ECDD}
+.n2 .kar{background:#C9BDA8}
+.karta{width:min(100%,250px);aspect-ratio:9/5;background:var(--bg);color:var(--p);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:9%;font-size:12px;line-height:1.4;font-weight:500;overflow:hidden}
+.kod{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:14px clamp(16px,2vw,28px);border-top:var(--linka)}
+.kod output{font:500 16px/1.4 var(--mono)}
+.kod button{border:1.5px solid var(--ink);background:none;min-height:44px;padding:0 16px;font-weight:600;white-space:nowrap}
+.zaver{padding-block:clamp(72px,9vw,130px)}
+.zaver p,.zaver li{max-width:66ch;margin-top:1em}
+@media (max-width:900px){.prehled{grid-template-columns:1fr 1fr}.dvojice:not(.mono){grid-template-columns:1fr}.stul{grid-template-columns:minmax(0,1fr)}.ovl{border-right:0;border-bottom:var(--linka);order:2}.velke{min-height:240px}.prehled a:last-child{grid-column:1/-1}}
+@media (max-width:560px){.prehled a{padding:10px 14px 18px}.prehled span{margin-left:0;font-size:15px}.lista a.vic{margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cvak{transition:none}}
+</style>
+</head>
+<body>
+<nav class="lista" aria-label="Obsah"><div><a href="#d">D Zvonek</a><a href="#e">E Vypínač</a><a href="#f">F Parkety</a><a href="#g">G Obklad</a><a href="#h">H Dveře</a><a href="#i">I Páska</a><a href="#j">J Spoj</a><a href="#k">K Razítko</a><a href="#l">L Vrstvy</a><a class="vic" href="#pismena">Písma</a><a href="#skladacka">Skládačka</a></div></nav>
+<header class="uvod">
+  <h1>Devět dalších směrů a dvacet písem</h1>
+  <p>Tady jde o šířku, ne o dotažení. Stačí říct, co vás chytlo, klidně jen kus: značka odsud, písmo odjinud. Na konci je <a href="#skladacka">skládačka</a>, kde se dá všechno kombinovat, i se značkami A, B a C z první verze. „{{NAZEV}}“ je pořád jen pracovní název.</p>
+</header>
+<main>
+<div class="prehled">{{PREHLED}}</div>
+
+<section class="smer" id="d" style="{{D_BARVY}}">
+  <div class="hlava"><h2><span>D</span> Zvonek</h2><p class="veta">Jmenovka u zvonku. Tady se právě předělává.</p></div>
+  <div class="velke">{{D_HL}}</div>
+  <div class="dvojice">
+    <figure><div class="ukazka-plocha uk-d">{{D_UK}}</div><figcaption>Tablo celého domu. Naše jmenovka je jediná rozsvícená.</figcaption></figure>
+    <div class="popis"><p>Zvonkové tablo má každý panelák. Název sedí na papírovém štítku a vedle svítí tlačítko, na které se dá zazvonit. Na webu z něj může být tlačítko „Zavolat“.</p><p><b>Pozor.</b> Silná je celá jmenovka. Samotné U s tečkou je dost obyčejné.</p>
+      <div class="ikony"><div class="v96">{{D_ZN}}</div><div class="v32">{{D_FAV}}32</div><div class="v16">{{D_FAV}}16</div></div></div>
+  </div>
+  <div class="dvojice mono"><div class="bila" role="group" aria-label="Jednobarevně">{{D_MONO}}</div><div role="group" aria-label="Inverzně" style="background:{{D_IP}}">{{D_INV}}</div></div>
+</section>
+<section class="smer" id="e" style="{{E_BARVY}}">
+  <div class="hlava"><h2><span>E</span> Vypínač</h2><p class="veta">Před a po je jedno cvaknutí.</p></div>
+  <div class="velke">{{E_HL}}</div>
+  <div class="dvojice">
+    <figure><button type="button" class="cvak" aria-pressed="false"><span class="vyp">{{E_VYP}}</span><span class="zap">{{E_ZAP}}</span><span class="stav"><span class="vyp">před</span><span class="zap">po</span></span></button><figcaption>Cvakněte si.</figcaption></figure>
+    <div class="popis"><p>Vypínač je poslední věc, kterou v hotovém bytě zkusíte. Má dva stavy, takže logo samo ukazuje proměnu a hodí se k fotkám před a po. Na názvu nestojí.</p><p><b>Pozor.</b> Může svádět k elektrikáři. Vedle něj musí být vždy napsané, co firma dělá.</p>
+      <div class="ikony"><div class="v96">{{E_ZN}}</div><div class="v32">{{E_FAV}}32</div><div class="v16">{{E_FAV}}16</div></div></div>
+  </div>
+  <div class="dvojice mono"><div class="bila" role="group" aria-label="Jednobarevně">{{E_MONO}}</div><div role="group" aria-label="Inverzně" style="background:{{E_IP}}">{{E_INV}}</div></div>
+</section>
+<section class="smer" id="f" style="{{F_BARVY}}">
+  <div class="hlava"><h2><span>F</span> Parkety</h2><p class="veta">Podlaha do stromečku. Jeden vlys je nový.</p></div>
+  <div class="velke">{{F_HL}}</div>
+  <div class="dvojice">
+    <figure><div class="ukazka-plocha uk-f">{{F_UK}}</div><figcaption>Vzor na velkou plochu, třeba na desky s nabídkou.</figcaption></figure>
+    <div class="popis"><p>Stromečkové parkety jsou ve starých bytech pod kobercem docela běžné. Vzor se dá roztáhnout na desky, web i tašku a nový vlys v něm svítí. Na názvu nestojí.</p><p><b>Pozor.</b> V 16 px se vlysy začnou slévat. Samotná značka ukazuje na podlaháře.</p>
+      <div class="ikony"><div class="v96">{{F_ZN}}</div><div class="v32">{{F_FAV}}32</div><div class="v16">{{F_FAV}}16</div></div></div>
+  </div>
+  <div class="dvojice mono"><div class="bila" role="group" aria-label="Jednobarevně">{{F_MONO}}</div><div role="group" aria-label="Inverzně" style="background:{{F_IP}}">{{F_INV}}</div></div>
+</section>
+<section class="smer" id="g" style="{{G_BARVY}}">
+  <div class="hlava"><h2><span>G</span> Obklad</h2><p class="veta">Písmeno poskládané z kachliček. Jedna je vyměněná.</p></div>
+  <div class="velke">{{G_HL}}</div>
+  <div class="dvojice">
+    <figure><div class="ukazka-plocha uk-g">{{G_UK}}</div><figcaption>Obložená stěna, ve které je znak schovaný.</figcaption></figure>
+    <div class="popis"><p>Znak i nápis jsou ze čtverců se spárou jako obklad v koupelně. Písmo Handjet se skládá stejně, takže celý web může stát na jedné mřížce.</p><p><b>Pozor.</b> Nejvíc ze všech připomíná koupelnu. S jiným názvem je potřeba složit jiné písmeno.</p>
+      <div class="ikony"><div class="v96">{{G_ZN}}</div><div class="v32">{{G_FAV}}32</div><div class="v16">{{G_FAV}}16</div></div></div>
+  </div>
+  <div class="dvojice mono"><div class="bila" role="group" aria-label="Jednobarevně">{{G_MONO}}</div><div role="group" aria-label="Inverzně" style="background:{{G_IP}}">{{G_INV}}</div></div>
+</section>
+<section class="smer" id="h" style="{{H_BARVY}}">
+  <div class="hlava"><h2><span>H</span> Dveře</h2><p class="veta">Otevřené dveře, jak je kreslí půdorys.</p></div>
+  <div class="velke">{{H_HL}}</div>
+  <div class="dvojice">
+    <figure><div class="ukazka-plocha uk-h">{{H_UK}}</div><figcaption>Čtyři kroky zakázky, dveře se postupně otevřou.</figcaption></figure>
+    <div class="popis"><p>Křídlo a oblouk, který opíše. V plánku bytu je tahle značka u každých dveří. Dá se otevírat po krocích a ukázat třeba postup zakázky. Na názvu nestojí.</p><p><b>Pozor.</b> Kdo výkresy nezná, uvidí čtvrtkruh. Oblouk může připomenout i písmeno D.</p>
+      <div class="ikony"><div class="v96">{{H_ZN}}</div><div class="v32">{{H_FAV}}32</div><div class="v16">{{H_FAV}}16</div></div></div>
+  </div>
+  <div class="dvojice mono"><div class="bila" role="group" aria-label="Jednobarevně">{{H_MONO}}</div><div role="group" aria-label="Inverzně" style="background:{{H_IP}}">{{H_INV}}</div></div>
+</section>
+<section class="smer" id="i" style="{{I_BARVY}}">
+  <div class="hlava"><h2><span>I</span> Páska</h2><p class="veta">Papírová páska, na kterou se na stavbě píše všechno.</p></div>
+  <div class="velke">{{I_HL}}</div>
+  <div class="dvojice">
+    <figure><div class="ukazka-plocha uk-i">{{I_UK}}</div><figcaption>Stejná páska mluví i jinde: na webu, na dveřích, na autě.</figcaption></figure>
+    <div class="popis"><p>Logo je kus utržené pásky se jménem. Další pásky nesou vzkazy z bytu. Je to nejvíc lidský a nejmíň uhlazený směr.</p><p><b>Pozor.</b> Působí neformálně. Natržené okraje se špatně vyšívají a řežou z fólie.</p>
+      <div class="ikony"><div class="v96">{{I_ZN}}</div><div class="v32">{{I_FAV}}32</div><div class="v16">{{I_FAV}}16</div></div></div>
+  </div>
+  <div class="dvojice mono"><div class="bila" role="group" aria-label="Jednobarevně">{{I_MONO}}</div><div role="group" aria-label="Inverzně" style="background:{{I_IP}}">{{I_INV}}</div></div>
+</section>
+<section class="smer" id="j" style="{{J_BARVY}}">
+  <div class="hlava"><h2><span>J</span> Spoj</h2><p class="veta">Staré a nové drží jedním obloukem mezi s a t.</p></div>
+  <div class="velke">{{J_HL}}</div>
+  <div class="dvojice">
+    <figure><div class="ukazka-plocha uk-j">{{J_UK}}</div><figcaption>Oblouk se objeví všude, kde se s a t potkají.</figcaption></figure>
+    <div class="popis"><p>Čisté písmo bez znaku. Oblouk mezi s a t je stará tiskařská vazba a najde se i ve slovech stěna, místnost nebo jistota. Nejblíž k interiérovému studiu.</p><p><b>Pozor.</b> Tenké linky písma se v malém ztratí a ikona je slabá. Funguje jen s názvem, ve kterém je „st“.</p>
+      <div class="ikony"><div class="v96">{{J_ZN}}</div><div class="v32">{{J_FAV}}32</div><div class="v16">{{J_FAV}}16</div></div></div>
+  </div>
+  <div class="dvojice mono"><div class="bila" role="group" aria-label="Jednobarevně">{{J_MONO}}</div><div role="group" aria-label="Inverzně" style="background:{{J_IP}}">{{J_INV}}</div></div>
+</section>
+<section class="smer" id="k" style="{{K_BARVY}}">
+  <div class="hlava"><h2><span>K</span> Razítko</h2><p class="veta">Rohové razítko z výkresu. Název bydlí v tabulce.</p></div>
+  <div class="velke">{{K_HL}}</div>
+  <div class="dvojice">
+    <figure><div class="ukazka-plocha uk-k">{{K_UK}}</div><figcaption>Hlavička cenové nabídky.</figcaption></figure>
+    <div class="popis"><p>Každý výkres má v rohu tabulku s názvem, měřítkem a datem. Logo je její část a zbytek se doplní na nabídce, faktuře nebo ceduli. Měřítko 1 : 1 znamená skutečný byt.</p><p><b>Pozor.</b> Hodně linek. Pod 60 px je potřeba zjednodušená kresba, kterou vidíte v ikoně.</p>
+      <div class="ikony"><div class="v96">{{K_ZN}}</div><div class="v32">{{K_FAV}}32</div><div class="v16">{{K_FAV}}16</div></div></div>
+  </div>
+  <div class="dvojice mono"><div class="bila" role="group" aria-label="Jednobarevně">{{K_MONO}}</div><div role="group" aria-label="Inverzně" style="background:{{K_IP}}">{{K_INV}}</div></div>
+</section>
+<section class="smer" id="l" style="{{L_BARVY}}">
+  <div class="hlava"><h2><span>L</span> Vrstvy</h2><p class="veta">Na zdi starého bytu je vždycky víc vrstev.</p></div>
+  <div class="velke">{{L_HL}}</div>
+  <div class="dvojice">
+    <figure><div class="ukazka-plocha uk-l">{{L_UK}}</div><figcaption>Vzor na polep, tašku nebo pozadí webu.</figcaption></figure>
+    <div class="popis"><p>Cihla, omítka, malba. Tři vrstvy do sebe složené v písmenu U, barvy z dob, kdy se paneláky stavěly. Nejveselejší směr, dobře se skládá do vzoru.</p><p><b>Pozor.</b> Vrstvené oblouky jsou teď v módě a podobných značek je víc. Kdyby zaujal, chce to odlišit.</p>
+      <div class="ikony"><div class="v96">{{L_ZN}}</div><div class="v32">{{L_FAV}}32</div><div class="v16">{{L_FAV}}16</div></div></div>
+  </div>
+  <div class="dvojice mono"><div class="bila" role="group" aria-label="Jednobarevně">{{L_MONO}}</div><div role="group" aria-label="Inverzně" style="background:{{L_IP}}">{{L_INV}}</div></div>
+</section>
+<section class="pismena" id="pismena"><h2>Dvacet písem</h2>
+  <p>Všechna mají úplnou českou diakritiku a volnou licenci, která dovoluje použití v logu. Klepnutím se písmo přenese do skládačky.</p>
+  <ul class="vzornik">{{VZORNIK}}</ul></section>
+
+<section class="sklad" id="skladacka"><h2>Skládačka</h2>
+  <p>Značka, písmo, barvy a název. Kód dole mi stačí poslat a vím přesně, co máte na obrazovce.</p>
+  <div class="stul">
+    <div class="ovl">
+      <label class="pole"><span>Název</span><input id="q-nazev" type="text" maxlength="24" autocomplete="off" spellcheck="false"></label>
+      <fieldset><legend>Značka</legend><div class="znacky" id="q-znacky"></div></fieldset>
+      <label class="pole"><span>Písmo</span><select id="q-pismo"></select></label>
+      <fieldset><legend>Barvy</legend><div class="barvy" id="q-barvy"></div></fieldset>
+      <fieldset><legend>Velikost písmen</legend><div class="seg" id="q-psani"></div></fieldset>
+      <fieldset><legend>Rozložení</legend><div class="seg" id="q-roz"></div></fieldset>
+      <button type="button" class="michat" id="q-michat">Zamíchat</button>
+    </div>
+    <div class="nahled" id="nahled">
+      <div class="n1"><div class="logo" data-max="150"></div></div>
+      <div class="n2"><div class="tma"><div class="logo" data-max="54"></div></div>
+      <div class="kar"><div class="karta"><div class="logo" data-max="30"></div><div>[DOPLNIT jméno]<br>[DOPLNIT telefon]</div></div></div></div>
+      <div class="kod"><output id="q-kod" aria-live="polite"></output><button type="button" id="q-kopie">Zkopírovat kód</button></div>
+    </div>
+  </div></section>
+
+<section class="zaver"><h2>Čeho bych se chytil</h2>
+  <p><b>E Vypínač, H Dveře nebo F Parkety</b>, pokud se název ještě může změnit. Ani jedna z těch značek nestojí na písmenu U.</p>
+  <p><b>G Obklad</b>, pokud název zůstane. Je nejvíc svůj, má hotový vzor a písmo k němu sedí samo.</p>
+  <p><b>D Zvonek a I Páska</b> bych si nechal v záloze i jako doplněk k jinému logu: jmenovka se hodí na tlačítko „Zavolat“, pásky na vzkazy ze stavby.</p>
+  <p>Podobnost s existujícími značkami prověřená není. Udělá se až u vybraného směru.</p>
+</section>
+</main>
+<script>
+(function(){
+  var c=document.querySelector(".cvak");c.addEventListener("click",function(){c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")!=="true")});
+  var D={{DATA}},$=function(i){return document.getElementById(i)},PS=[["Aa","První velké"],["aa","malá"],["AA","VERZÁLKY"]],RO=[["vedle","Vedle sebe"],["pod","Pod sebou"],["bez","Jen nápis"]];
+  var S={n:D.nazev,z:"H",p:"12",b:"4",c:"Aa",r:"vedle"};
+  function btn(h,l,fn){var b=document.createElement("button");b.type="button";b.innerHTML=h;if(l){b.setAttribute("aria-label",l);b.title=l}b.addEventListener("click",fn);return b}
+  function set(k,v){return function(){S[k]=v;kresli()}}
+  var Z={},B={},C={},R={};
+  Object.keys(D.znacky).forEach(function(z){$("q-znacky").appendChild(Z[z]=btn(D.znacky[z],"Značka "+z+" "+D.jmena[z],set("z",z)))});
+  D.palety.forEach(function(p){$("q-barvy").appendChild(B[p[0]]=btn('<i style="background:'+p[2]+'"></i><i style="background:'+p[3]+'"></i><i style="background:'+p[4]+'"></i>',"Barvy "+p[1],set("b",p[0])))});
+  PS.forEach(function(p){$("q-psani").appendChild(C[p[0]]=btn(p[1],"",set("c",p[0])))});
+  RO.forEach(function(p){$("q-roz").appendChild(R[p[0]]=btn(p[1],"",set("r",p[0])))});
+  D.pisma.forEach(function(p){var o=document.createElement("option");o.value=p[0];o.textContent=p[0]+" "+p[1];$("q-pismo").appendChild(o)});
+  function stisk(m,v){Object.keys(m).forEach(function(k){m[k].setAttribute("aria-pressed",k===v)})}
+  function pal(k){return D.palety.filter(function(p){return p[0]===k})[0]}
+  function text(){var t=S.n.trim()||D.nazev;return S.c==="AA"?t.toLocaleUpperCase("cs"):S.c==="aa"?t.toLocaleLowerCase("cs"):t.charAt(0).toLocaleUpperCase("cs")+t.slice(1)}
+  function sedni(l){var max=+l.dataset.max,p=l.parentNode,s=getComputedStyle(p),w=p.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);
+    l.style.fontSize="100px";var k=l.scrollWidth||1,r=l.getBoundingClientRect().width||k;l.style.fontSize=Math.min(max*(S.r==="pod"?(p.className==="karta"?.55:.72):1),100*w/Math.max(k,r)*.98)+"px"}
+  function kresli(){
+    var p=pal(S.b),n=$("nahled");["bg","p","s","t"].forEach(function(k,i){n.style.setProperty("--"+k,p[i+2])});
+    document.querySelectorAll(".logo").forEach(function(l){l.className="logo "+S.r;l.innerHTML=D.znacky[S.z];var t=document.createElement("span");t.style.fontFamily="P"+S.p;t.textContent=text();l.appendChild(t);sedni(l)});
+    stisk(Z,S.z);stisk(B,S.b);stisk(C,S.c);stisk(R,S.r);$("q-pismo").value=S.p;if(document.activeElement!==$("q-nazev"))$("q-nazev").value=S.n;
+    $("q-kod").textContent=[S.r==="bez"?"bez značky":"značka "+S.z,"písmo "+S.p,"barvy "+S.b,S.c,S.r].join(" / ");
+  }
+  function pis(){var f=function(){document.querySelectorAll(".logo").forEach(sedni)};document.fonts.load("40px P"+S.p).then(f)}
+  var k0=kresli;kresli=function(){k0();pis()};
+  $("q-pismo").addEventListener("change",function(){S.p=this.value;kresli()});
+  $("q-nazev").addEventListener("input",function(){S.n=this.value;kresli()});
+  $("q-michat").addEventListener("click",function(){var n=function(a){return a[Math.floor(Math.random()*a.length)]};
+    S.z=n(Object.keys(D.znacky));S.p=n(D.pisma)[0];S.b=n(D.palety)[0];S.c=n(PS)[0];S.r=n(["vedle","vedle","pod"]);kresli()});
+  $("q-kopie").addEventListener("click",function(){var b=this,t=$("q-kod").textContent+" / "+text(),ok=function(){b.textContent="Zkopírováno";setTimeout(function(){b.textContent="Zkopírovat kód"},1600)},
+    ne=function(){var s=getSelection(),r=document.createRange();r.selectNodeContents($("q-kod"));s.removeAllRanges();s.addRange(r);b.textContent="Označeno, zkopírujte ručně"};
+    navigator.clipboard?navigator.clipboard.writeText(t).then(ok,ne):ne()});
+  document.querySelectorAll("[data-pismo]").forEach(function(b){b.addEventListener("click",function(){S.p=b.dataset.pismo;kresli();$("skladacka").scrollIntoView()})});
+  addEventListener("resize",function(){document.querySelectorAll(".logo").forEach(sedni)});
+  kresli();
+})();
+</script>
+</body>
+</html>
