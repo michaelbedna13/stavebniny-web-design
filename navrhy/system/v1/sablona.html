@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grafický systém v1</title>
+<meta name="description" content="Pracovní návrh: logo, barvy, písmo, stavebnice prvků a ukázky použití.">
+<link rel="icon" href="{{FAVICON}}">
+<style>
+{{PISMA}}
+{{PROMENNE}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bila);color:var(--cerna);font:400 var(--t-text)/1.45 Geist,"Helvetica Neue",Arial,sans-serif}
+svg{display:block;width:100%;height:auto}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:1;text-wrap:balance}
+h2{font-size:var(--t-nadpis)}
+h3{font-size:var(--t-podnadpis);letter-spacing:-.025em;line-height:1.15}
+a{color:var(--cihla)}
+:focus-visible{outline:3px solid var(--cerna);outline-offset:3px}
+.obal{max-width:1480px;margin:auto;padding-inline:var(--okraj)}
+.mr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,1.9vw,28px)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:1/-1}
+.lista{position:sticky;top:0;z-index:5;background:var(--bila);border-bottom:var(--linka) solid var(--cerna);overflow-x:auto;scrollbar-width:none}
+.lista .obal{display:flex;gap:clamp(18px,2.6vw,40px)}
+.lista a{min-height:54px;display:inline-flex;align-items:center;color:inherit;text-decoration:none;font-weight:700;white-space:nowrap}
+.lista a:hover{color:var(--cihla)}
+.hero{padding-block:clamp(48px,9vw,150px) 0}
+.hero p{grid-column:7/-1;max-width:34em;margin-top:clamp(28px,5vw,80px)}
+section{padding-top:var(--sekce)}
+.hl{margin-bottom:clamp(32px,4.6vw,72px)}
+.hl h2{grid-column:1/8}.hl p{grid-column:8/-1;max-width:34em;align-self:end}
+.miry{grid-column:8/-1;display:grid;align-content:space-evenly;gap:20px}
+.miry dt{font-weight:700;font-size:var(--t-nadpis);letter-spacing:-.045em;line-height:1}
+.miry div:first-child dt{color:var(--cihla)}
+.miry dd{margin-top:6px}
+.pp{margin-top:14px;max-width:32em}
+.omitka{background:var(--omitka)}.cerna{background:var(--cerna)}.cihla{background:var(--cihla)}
+.ram{outline:1px solid #cfcbc3;outline-offset:-1px}
+.pole{padding:clamp(32px,5.4vw,84px) clamp(20px,4.4vw,70px);display:grid;align-items:center}
+.velik{display:flex;gap:clamp(20px,3.4vw,52px);align-items:flex-end;flex-wrap:wrap}
+.velik figure{margin:0;display:grid;gap:10px}
+.velik figcaption{font-size:var(--t-popisek)}
+.chyby{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(16px,1.9vw,28px);margin-top:var(--m3)}
+.chyby svg{outline:1px solid #cfcbc3;outline-offset:-1px}
+.chyby p{margin-top:12px;max-width:24em}
+.chyby p::before{content:"Ne. ";font-weight:700}
+/* barvy v poměru, v jakém se mají používat */
+.pomer{display:flex;height:clamp(260px,34vw,520px)}
+.pomer div{min-width:0}
+.vyc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,1.9vw,28px);margin-top:var(--m3)}
+.vyc h3{display:flex;gap:10px;align-items:center}
+.vyc h3 i{width:22px;height:22px;flex:none}
+.vyc p{margin-top:10px;font-size:var(--t-popisek)}
+.tab{overflow-x:auto;margin-top:var(--m4)}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:12px 24px 12px 0;border-bottom:1px solid var(--cerna);vertical-align:middle}
+th{border-bottom-width:var(--linka)}
+.cis{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vzk{display:inline-block;width:64px;padding:6px 0;text-align:center;font-weight:700;box-shadow:0 0 0 1px #cfcbc3}
+/* písmo */
+.obri{font-size:var(--t-obri);font-weight:700;letter-spacing:-.055em;line-height:.98;margin-left:-.05em}
+.stupne{margin-top:clamp(40px,6vw,96px)}
+.stupne li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px clamp(16px,1.9vw,28px);align-items:baseline;border-top:var(--linka) solid var(--cerna);padding:14px 0 28px}
+.stupne li>:first-child{grid-column:1/9}.stupne li>:last-child{grid-column:9/-1;font-size:var(--t-popisek)}
+.kn{font-weight:700;letter-spacing:-.045em;line-height:1;font-size:var(--t-nadpis)}
+.kp{font-weight:700;letter-spacing:-.025em;line-height:1.15;font-size:var(--t-podnadpis)}
+/* podpis a prvky webu */
+.podpis{font:400 16px/1.5 Arial,Helvetica,sans-serif;padding:clamp(24px,3.4vw,52px)}
+.podpis .lg{width:170px;margin-bottom:16px}
+.prvky{align-items:start;row-gap:clamp(40px,5vw,80px)}
+.tl{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;background:var(--cihla);color:var(--bila);font:700 19px/1 Geist,sans-serif;text-decoration:none;white-space:nowrap;border:0;cursor:pointer}
+.tl:hover{background:var(--cerna)}
+.tl.dva{background:none;color:var(--cerna);box-shadow:inset 0 0 0 var(--linka) var(--cerna)}
+.tl.dva:hover{background:var(--cerna);color:var(--bila)}
+.radek{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:20px}
+label{display:block;font-weight:700}
+.vstup{display:block;width:100%;margin-top:8px;min-height:56px;padding:0 16px;border:0;border-bottom:var(--linka) solid var(--cerna);border-radius:0;background:var(--omitka);font:400 18px Geist,sans-serif;color:inherit}
+.vstup[aria-invalid]{box-shadow:inset 0 0 0 var(--linka) var(--cihla);border-color:var(--cihla)}
+.chyba{color:var(--cihla);font-weight:700;margin-top:8px}
+.form{display:grid;gap:24px;margin-top:20px;max-width:30em}
+.stitek{display:inline-block;padding:7px 18px 7px 12px;background:var(--cerna);color:var(--bila);font-weight:700;font-size:16px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--rez)),calc(100% - var(--rez)) 100%,0 100%)}
+.stitek.n{background:var(--cihla)}
+.dolu>li{border-top:var(--linka) solid var(--cerna);padding:16px 0 24px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px 28px}
+.dolu b{grid-column:1/5}.dolu span{grid-column:5/-1;max-width:44em}
+code{font:inherit;font-weight:700}
+.kon{grid-column:8/-1;display:grid;gap:1em}
+footer{padding-block:var(--sekce)}
+@media (max-width:820px){
+  .hero p,.hl h2,.hl p,.s3,.s4,.s5,.s6,.s7,.s8{grid-column:1/-1}
+  .chyby,.vyc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stupne li>:first-child,.stupne li>:last-child,.dolu b,.dolu span{grid-column:1/-1}
+  .kon,.miry{grid-column:1/-1}.miry{grid-template-columns:1fr 1fr}
+  td,th{padding-right:12px;font-size:16px}.vzk{width:44px}
+}
+@media (max-width:480px){.chyby{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="lista" aria-label="Obsah"><div class="obal"><a href="#rez">Řez</a><a href="#logo">Logo</a><a href="#barvy">Barvy</a><a href="#pismo">Písmo</a><a href="#stavebnice">Stavebnice</a><a href="#pouziti">Použití</a><a href="#web">Web</a><a href="#soubory">Soubory</a></div></nav>
+<main class="obal">
+<header class="hero"><h1 aria-label="Grafický systém Unicastav">{{LOGO}}</h1>
+<div class="mr"><p>Grafický systém, první verze. Logo, barvy, písmo a pár prvků, ze kterých se dá složit vizitka, plachta, nabídka i web. Název je pořád pracovní.</p></div></header>
+
+<section id="rez"><div class="mr hl"><h2>Všechno drží na jednom řezu</h2>
+<p>Dva díly se potkají v rohu pod 45 stupni. Vlevo to, co stálo. Vpravo to, co je nové. Stejný úhel mají i čárky na kótách ve stavebních výkresech, a proto se dá použít všude.</p></div>
+<div class="mr"><div class="s7">{{KONSTRUKCE}}</div>
+<dl class="miry"><div><dt>45°</dt><dd>úhel řezu</dd></div><div><dt>6</dt><dd>šířka obou dílů</dd></div><div><dt>1</dt><dd>spára, šestina dílu</dd></div><div><dt>10 a 4</dt><dd>vnější a vnitřní oblouk</dd></div></dl></div></section>
+
+<section id="logo"><div class="mr hl"><h2>Logo</h2><p>Rozdělené U je první písmeno názvu. Samostatně se používá jen tam, kde se celý název nevejde: ikona, profilovka, razítko. V názvu je o něco užší a tenčí, aby sedělo k ostatním písmenům.</p></div>
+<div class="mr">
+<div class="s6 pole ram">{{LOGO}}</div><div class="s6 pole cerna">{{LOGOI}}</div>
+<div class="s6 pole cihla">{{LOGOC}}</div><div class="s6 pole ram">{{LOGOJ}}</div>
+<div class="s7" style="margin-top:var(--m4)"><h3>Volné místo</h3><p class="pp" style="margin-bottom:24px">Kolem loga nechte aspoň polovinu šířky písmene U.</p>{{OCHRANA}}</div>
+<div class="s5" style="margin-top:var(--m4)"><h3>Nejmenší velikost</h3><p class="pp" style="margin-bottom:32px">Pod 160 px nebo 35 mm šířky se použije malá verze se širší spárou. Menší než 88 px nebo 20 mm už ne, tam patří značka.</p>
+<div class="velik"><figure><div style="width:160px">{{LOGO}}</div><figcaption>160 px</figcaption></figure><figure><div style="width:88px">{{MALE}}</div><figcaption>88 px, malá</figcaption></figure></div>
+<div class="velik" style="margin-top:36px"><figure><div style="width:96px">{{IKONA}}</div><figcaption>ikona</figcaption></figure><figure><div style="width:48px">{{ZN}}</div><figcaption>48</figcaption></figure><figure><div style="width:32px">{{FAV}}</div><figcaption>32</figcaption></figure><figure><div style="width:16px">{{FAV}}</div><figcaption>16</figcaption></figure></div></div>
+<div class="s12" style="margin-top:var(--m4)"><h3>Co s logem nedělat</h3><ul class="chyby">{{CHYBY}}</ul></div>
+</div></section>
+
+<section id="barvy"><div class="mr hl"><h2>Barvy</h2><p>Hodně bílé, k tomu černá. Cihlová jen na to, co je nové nebo co má člověk udělat. Šířka pruhů ukazuje poměr.</p></div>
+<div class="pomer ram" role="img" aria-label="Poměr barev: bílá 62, černá 20, omítka 10, cihlová 8 procent"><div style="flex:62;background:var(--bila)"></div><div style="flex:20;background:var(--cerna)"></div><div style="flex:10;background:var(--omitka)"></div><div style="flex:8;background:var(--cihla)"></div></div>
+<div class="vyc">
+<div><h3><i class="ram" style="background:var(--bila)"></i>Bílá</h3><p>#FFFFFF<br>RGB 255 255 255<br>papír, pozadí</p></div>
+<div><h3><i style="background:var(--cerna)"></i>Černá</h3><p>#141210<br>RGB 20 18 16<br>text, linky, starý díl</p></div>
+<div><h3><i style="background:var(--omitka)"></i>Omítka</h3><p>#ECE9E3<br>RGB 236 233 227<br>klidné plochy</p></div>
+<div><h3><i style="background:var(--cihla)"></i>Cihlová</h3><p>#D6401B<br>RGB 214 64 27<br>CMYK [OVĚŘIT nátiskem]<br>RAL a Pantone [OVĚŘIT podle vzorníku]</p></div>
+<div><h3><i style="background:var(--seda)"></i>Šedá</h3><p>#6B6660<br>RGB 107 102 96<br>jen popisky</p></div>
+</div>
+<div class="tab"><table><thead><tr><th>Dvojice</th><th></th><th>Kontrast</th><th>Kde ji použít</th></tr></thead><tbody>{{KONTRASTY}}</tbody></table></div></section>
+
+<section id="pismo"><div class="mr hl"><h2>Písmo</h2><p>Jedno písmo, dva řezy. Geist má volnou licenci, českou diakritiku a hranatou tečku nad i, která sedí k řezu v logu. Věty níž jsou jen ukázka.</p></div>
+<p class="obri">Příliš žluťoučký kůň</p>
+<ul class="stupne">
+<li><span class="kn">Roh musí sednout.</span><span>Nadpis. Tučné, řádkování 1, prostrkání minus 4,5 %. Věta s velkým písmenem na začátku, žádné verzálky.</span></li>
+<li><span class="kp">Příčku mezi kuchyní a pokojem jsme posunuli o metr.</span><span>Podnadpis. Tučné, řádkování 1,15.</span></li>
+<li><span>Než začneme bourat, byt zaměříme a projdeme s vámi, co zůstane a co bude nové. Podle toho dostanete nabídku po položkách.</span><span>Text. Běžný řez, 18 px, řádkování 1,45, nejvýš asi 65 znaků na řádek.</span></li>
+<li><span class="cis">7 800 × 5 200 mm<br>2 080 mm</span><span>Rozměry a ceny. Stejné písmo, jen s číslicemi stejně širokými, aby v tabulce stály pod sebou.</span></li>
+</ul></section>
+
+<section id="stavebnice"><div class="mr hl"><h2>Stavebnice</h2><p>Šest prvků. Na jeden návrh stačí jeden nebo dva.</p></div>
+<div class="mr" style="row-gap:clamp(40px,5vw,80px)">
+<div class="s6">{{ROH}}<h3 style="margin-top:20px">Roh</h3><p class="pp">Černý díl dole, cihlový vpravo. Rámuje plachtu, dopis i auto. Vždy v pravém dolním rohu.</p></div>
+<div class="s6">{{RAM}}<h3 style="margin-top:20px">Rám</h3><p class="pp">Čtyři lišty na pokos, jedna je nová. Pro jednu hlavní fotku na stránce, ne pro všechny.</p></div>
+<div class="s6">{{KOTA}}<h3 style="margin-top:20px">Kóta</h3><p class="pp">Ukazuje skutečný rozměr v milimetrech. Bez čísla se nekreslí.</p></div>
+<div class="s6">{{STITKY}}<h3 style="margin-top:20px">Štítek</h3><p class="pp">Krátký popis se seříznutým rohem. Cihlový jen pro nový stav.</p></div>
+<div class="s7">{{PUDORYS}}</div><div class="s5" style="align-self:center"><h3>Půdorys</h3><p class="pp">Co stálo, je černé. Co je nové, je cihlové. Kresba zastoupí realizaci, ke které zatím nejsou fotky.</p><p class="pp">Tenhle byt je vymyšlený, rozměry odpovídají kresbě.</p></div>
+<div class="s12">{{VZOR}}<h3 style="margin-top:20px">Vzor</h3><p class="pp">Roh opakovaný směrem dovnitř, jeden nebo dva díly nové. Na zadní strany a obaly, nikdy pod text. Rohy se neotáčejí, jinak z nich vznikají nechtěné tvary.</p></div>
+</div></section>
+
+<section id="pouziti"><div class="mr hl"><h2>Použití</h2><p>Všechna jména, čísla a termíny jsou prázdná místa k doplnění.</p></div>
+<div class="mr" style="row-gap:clamp(40px,5vw,80px)">
+<div class="s12 omitka" style="padding:clamp(20px,5vw,80px) clamp(8px,9vw,150px)">{{AUTO}}</div>
+<div class="s6"><div class="ram">{{KARTAA}}</div></div><div class="s6">{{KARTAB}}</div>
+<div class="s12"><div class="ram">{{PLACHTA}}</div><h3 style="margin-top:20px">Plachta</h3><p class="pp">Na balkon nebo lešení, poměr 2 : 1.</p></div>
+<div class="s6"><div class="ram">{{OZNAMENI}}</div><h3 style="margin-top:20px">Oznámení pro sousedy</h3><p class="pp">Do výtahu nebo na nástěnku. Sousedi vědí, kdy bude hluk a komu zavolat. Je to i nejlevnější reklama v domě.</p></div>
+<div class="s6"><div class="ram">{{NABIDKA}}</div><h3 style="margin-top:20px">Cenová nabídka</h3><p class="pp">Po položkách a s jasným řádkem „V ceně není“. Položky v tabulce jsou příklad.</p></div>
+<div class="s7"><div class="podpis ram"><div class="lg">{{LOGO}}</div><b>[DOPLNIT jméno]</b><br>[DOPLNIT, co má na starosti]<br><span style="color:var(--cihla);font-weight:700">[DOPLNIT telefon]</span><br>[DOPLNIT web]</div></div>
+<div class="s5" style="align-self:center"><h3>Podpis do e-mailu</h3><p class="pp">Místo Geistu má Arial, protože vlastní písmo by se v poště většině lidí nezobrazilo.</p></div>
+</div></section>
+
+<section id="web"><div class="mr hl"><h2>Prvky pro web</h2><p>Základ pro úvodní stránku. Kontakt je vždycky cihlový, ostatní zůstává černé.</p></div>
+<div class="mr prvky">
+<div class="s6"><h3>Tlačítka</h3><div class="radek"><button class="tl" type="button">Zavolat</button><button class="tl dva" type="button">Poslat fotky bytu</button></div>
+<h3 style="margin-top:48px">Štítky a odkaz</h3><div class="radek"><span class="stitek">Před</span><span class="stitek n">Po</span><a href="#web" style="font-weight:700">Jak pracujeme</a></div></div>
+<div class="s6"><h3>Formulář</h3><div class="form"><div><label for="l1">Kde byt je</label><input class="vstup" id="l1" placeholder="Ulice a město"></div><div><label for="l2">Telefon</label><input class="vstup" id="l2" value="777 12" inputmode="tel" aria-invalid="true" aria-describedby="e2"><p class="chyba" id="e2">Číslo je krátké, chybí pár číslic.</p></div></div></div>
+<div class="s12"><h3>Před a po</h3><p class="pp" style="margin-bottom:24px">Dva stavy dělí stejný řez jako v logu. Na webu půjde táhnout a místo výkresu tam budou fotky.</p>{{PREDPO}}</div>
+</div></section>
+
+<section id="soubory"><div class="mr hl"><h2>Soubory</h2><p>Všechno leží v repozitáři ve složce <code>navrhy/system/v1</code>.</p></div>
+<ul class="dolu">
+<li><b>logo</b><span>Dvanáct verzí v SVG, hlavní i v PNG, a favicon.ico.</span></li>
+<li><b>ukazky</b><span>Vizitka, auto, plachta, oznámení a nabídka v SVG. Jsou to návrhy. Tisková data připravím, až bude jistý název a kontakty.</span></li>
+<li><b>podpis.html</b><span>Podpis ke zkopírování do pošty. Obrázek loga musí nejdřív ležet na webu.</span></li>
+<li><b>promenne.css</b><span>Barvy, velikosti a mezery pro web na jednom místě.</span></li>
+<li><b>pisma</b><span>Geist ve dvou řezech i s licencí.</span></li>
+</ul></section>
+<footer><div class="mr hl" style="margin:0"><h2>Než půjde cokoli do tisku</h2><div class="kon"><p>Potvrdit název. Celé logo stojí na písmenu U.</p><p>Prověřit podobnost s existujícími značkami.</p><p>Vybrat cihlovou podle vzorníku a nechat udělat nátisk, na papíře vyjde jinak než na obrazovce.</p></div></div></footer>
+</main>
+</body>
+</html>

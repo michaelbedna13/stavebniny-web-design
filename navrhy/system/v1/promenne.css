@@ -1,0 +1,32 @@
+/* Proměnné značky. Jediné místo, kde se mění barvy, velikosti a mezery na webu. */
+:root {
+  /* barvy */
+  --bila: #FFFFFF;
+  --cerna: #141210;
+  --cihla: #D6401B;
+  --omitka: #ECE9E3;   /* plochy a formuláře, nikdy malý cihlový text */
+  --seda: #6B6660;     /* popisky na bílé */
+
+  /* velikost písma: roste s šířkou okna */
+  --t-obri: clamp(3rem, 11vw, 11rem);
+  --t-nadpis: clamp(2.4rem, 5.6vw, 5.5rem);
+  --t-podnadpis: clamp(1.4rem, 2.2vw, 2rem);
+  --t-text: 1.125rem;
+  --t-popisek: 1rem;
+
+  /* mezery po násobcích osmi */
+  --m1: 8px;
+  --m2: 16px;
+  --m3: 24px;
+  --m4: 48px;
+  --m5: 96px;
+  --sekce: clamp(88px, 11vw, 184px);
+  --okraj: clamp(16px, 4.2vw, 60px);
+
+  /* řez: 45 stupňů, spára je šestina dílu */
+  --linka: 2px;
+  --rez: 12px;
+}
+/* písma */
+@font-face { font-family: Geist; font-weight: 700; font-display: swap; src: url(pisma/geist-700.woff2) format("woff2"); }
+@font-face { font-family: Geist; font-weight: 400; font-display: swap; src: url(pisma/geist-400.woff2) format("woff2"); }
