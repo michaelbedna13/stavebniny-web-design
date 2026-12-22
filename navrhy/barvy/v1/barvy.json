@@ -1,0 +1,19 @@
+{
+  "_popis": "p papír, a tmavý díl a text, b cihlový díl a tlačítka, z zadní strana, t text na ní, c druhý díl loga na ní, w pozadí webu, wa text webu (když se liší)",
+  "Odstíny cihly": [
+    {"id": "soucasna", "nazev": "Současná", "p": "#FFFFFF", "a": "#141210", "b": "#D6401B", "z": "#D6401B", "t": "#FFFFFF", "c": "#141210", "co": "Nejhlasitější. Na velké ploše působí nejvíc jako nářadí."},
+    {"id": "brief", "nazev": "Cihla z briefu", "p": "#FFFFFF", "a": "#141210", "b": "#C74F2A", "z": "#C74F2A", "t": "#FFFFFF", "c": "#141210", "co": "Podobně světlá, ale míň sytá. Měkčí a přátelštější."},
+    {"id": "taska", "nazev": "Pálená taška", "p": "#FFFFFF", "a": "#141210", "b": "#B33A1C", "z": "#B33A1C", "t": "#FFFFFF", "c": "#141210", "co": "Tmavší a klidnější. Pořád jasně cihla, oranžová z ní skoro zmizela."},
+    {"id": "hlina", "nazev": "Hlína", "p": "#FFFFFF", "a": "#141210", "b": "#A9502F", "z": "#A9502F", "t": "#FFFFFF", "c": "#141210", "co": "Hnědší, nejblíž interiérovému studiu. Z dálky je nejmíň vidět."},
+    {"id": "stara", "nazev": "Stará cihla", "p": "#FFFFFF", "a": "#141210", "b": "#94301C", "z": "#94301C", "t": "#FFFFFF", "c": "#F0B49C", "co": "Tmavá a vážná. V malém logu se od černé liší míň."}
+  ],
+  "Kombinace": [
+    {"id": "kremova", "nazev": "Taška a krémová", "p": "#F3ECDD", "a": "#1F1B16", "b": "#B33A1C", "z": "#B33A1C", "t": "#F8F2E6", "c": "#1F1B16", "co": "Místo bílé krémová, jako u Mesh. Teplejší, ale míň čistá."},
+    {"id": "omitka", "nazev": "Taška a růžová omítka", "p": "#FFFFFF", "a": "#1C1412", "b": "#B33A1C", "z": "#EBCDBD", "t": "#1C1412", "c": "#B33A1C", "co": "Cihlová zůstane jen v detailu, plochu drží světlá omítka. Nejvíc bydlení."},
+    {"id": "zelena", "nazev": "Taška a tmavá zelená", "p": "#FFFFFF", "a": "#2A392D", "b": "#B33A1C", "z": "#2A392D", "t": "#F6F1E6", "c": "#E58A66", "co": "Zelená místo černé. Klidná a nečekaná, na plochách skoro bez cihlové."},
+    {"id": "cerna", "nazev": "Černá a cihla", "p": "#FFFFFF", "a": "#141210", "b": "#D6401B", "z": "#141210", "t": "#FFFFFF", "c": "#D6401B", "co": "Současná cihla, ale jen kousek. Ostrá a střízlivá, nejmíň útulná."},
+    {"id": "beton", "nazev": "Taška a beton", "p": "#FFFFFF", "a": "#141210", "b": "#B33A1C", "z": "#D9D5CD", "t": "#141210", "c": "#B33A1C", "co": "Nejtišší. Vedle ostatních firem by ale mohla zapadnout."},
+    {"id": "vinova", "nazev": "Vínová a růžová", "p": "#F3DCD0", "a": "#6F241B", "b": "#C74F2A", "z": "#6F241B", "t": "#F8E6DC", "c": "#EE9C7C", "co": "Nejvýraznější charakter. Už to není černá, bílá a cihla, na které jsme se shodli."},
+    {"id": "obracene", "nazev": "Obráceně", "p": "#B33A1C", "a": "#F8F2E6", "b": "#1F1B16", "z": "#F3ECDD", "t": "#1F1B16", "c": "#B33A1C", "w": "#F3ECDD", "wa": "#1F1B16", "wb": "#B33A1C", "co": "Cihlová vepředu, krémová vzadu. Na psaní poznámek praktičtější."}
+  ]
+}
