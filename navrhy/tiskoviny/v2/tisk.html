@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Tiskoviny, zdroj pro PDF</title>
+<style>
+@font-face{font-family:Geist;font-weight:400;src:url(pisma/geist-400.woff2)}
+@font-face{font-family:Geist;font-weight:500;src:url(pisma/geist-500.woff2)}
+@page karta{size:96mm 56mm;margin:0}
+:root{--cerna:#141210;--cihla:#D6401B;--seda:#6B6660;--linka:#141210}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 7.6pt/1.4 Geist;color:var(--cerna);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+svg{display:block}b{font-weight:500}
+/* vizitka 90 × 50 mm, kolem 3 mm na ořez; .o je plocha po oříznutí */
+.k{page:karta;position:relative;width:96mm;height:56mm;overflow:hidden;background:#fff;break-after:page}
+.o{position:absolute;left:3mm;top:3mm;width:90mm;height:50mm}
+.o>*{position:absolute}
+.tel{font-size:21pt;line-height:1.05;letter-spacing:-.045em;font-weight:500}
+.jm{font-size:9.5pt;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.cih{background:var(--cihla);color:#fff}
+.cer{background:var(--cerna);color:#fff}
+</style></head><body>
+<!-- B Roh -->
+<section class="k" id="b1"><svg style="position:absolute;left:0;top:0" width="96mm" height="56mm" viewBox="-3 -3 96 56"><g transform="translate(8 -45.06) scale(.34007)">{{U}}</g></svg></section>
+<section class="k cih" id="b2"><div class="o"><div style="left:5mm;top:5mm;width:27mm">{{LOGOB}}</div><p class="jm" style="right:5mm;top:4.2mm;text-align:right">{{JMENO}}</p><p class="tel" style="left:5mm;bottom:11.6mm">{{TELEFON}}</p><p style="left:5mm;bottom:4.6mm">{{EMAIL}}</p><p style="right:5mm;bottom:4.6mm;text-align:right">Rekonstrukce bytů</p></div></section>
+</body></html>
