@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tři směry loga, v1</title>
+<meta name="description" content="Pracovní návrh: tři směry loga pro značku rekonstrukcí bytů.">
+<link rel="icon" href="{{FAVICON}}">
+<style>
+{{PISMA}}
+:root{
+  --krem:#F3ECDD; --ink:#1F1B16; --cihla:#C8502B; --cihla-text:#AD4322; --zelena:#4C5A45; --omitka:#D9CFBE; --svetla:#FBF7EE;
+  --linka:1.5px solid var(--ink);
+  --okraj:clamp(16px,4vw,56px);
+  --mezera:clamp(16px,2vw,28px);
+  --text:"Instrument Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--krem);color:var(--ink);font:400 17px/1.55 var(--text)}
+svg{display:block;width:100%;height:auto}
+h1,h2,h3,p,ul,figure,table{margin:0;padding:0}
+h1,h2,h3{text-wrap:balance}
+a{color:var(--cihla-text);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--cihla-text);outline-offset:3px}
+.sirka{max-width:1360px;margin-inline:auto;padding-inline:var(--okraj)}
+
+.lista{position:sticky;top:0;z-index:5;background:var(--krem);border-bottom:var(--linka)}
+.lista .sirka{display:flex;gap:clamp(14px,3vw,36px);align-items:center;min-height:56px}
+.lista a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.lista a:hover{color:var(--cihla-text)}
+.lista span{margin-left:auto;font:500 14px/1 var(--mono);white-space:nowrap}
+
+.uvod{padding-block:clamp(40px,7vw,96px) clamp(28px,4vw,56px)}
+h1{font-weight:700;font-size:clamp(38px,6.6vw,92px);line-height:1;letter-spacing:-.035em;max-width:15ch}
+.uvod p{max-width:62ch;margin-top:1.4em;font-size:clamp(17px,1.4vw,20px)}
+
+.vyber{display:grid;grid-template-columns:repeat(3,1fr);border:var(--linka)}
+.vyber a{position:relative;color:inherit;text-decoration:none;padding:clamp(12px,3vw,44px);display:grid;gap:clamp(12px,2vw,28px)}
+.vyber a+a{border-left:var(--linka)}
+.vyber a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.vyber svg{max-width:220px}
+.vyber b{font-size:clamp(16px,2vw,24px);line-height:1.15;letter-spacing:-.01em}
+.vyber small{font-size:16px;line-height:1.4;display:block;margin-top:.4em}
+/* body v rozích rámečku */
+.vyber a::before,.vyber a::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--ink);left:-5.2px}
+.vyber a::before{top:-5.2px}.vyber a::after{bottom:-5.2px}
+.vyber{position:relative}
+.vyber::before,.vyber::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--ink);right:-5.2px}
+.vyber::before{top:-5.2px}.vyber::after{bottom:-5.2px}
+
+.smer{padding-top:clamp(72px,10vw,150px)}
+.smer h2{font-size:clamp(34px,5vw,68px);line-height:1.02;letter-spacing:-.03em;font-weight:700}
+.smer .veta{font-size:clamp(20px,2.2vw,30px);line-height:1.3;max-width:34ch;margin-top:.7em;letter-spacing:-.01em}
+#b h2{font-family:"Bricolage Grotesque",var(--text);font-weight:800}
+#c h2{font-family:"Familjen Grotesk",var(--text);font-weight:700}
+
+.panel{margin-top:clamp(28px,4vw,52px)}
+.velke{min-height:min(50vw,540px);display:grid;align-items:center}
+.velke-a{background:var(--svetla);padding:12% 8%}
+.velke-b{background:var(--cihla);padding:8% 5%}
+.velke-c{background:var(--omitka);padding:12% 9%}
+
+.duvody{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--mezera) clamp(24px,4vw,64px);margin-top:clamp(28px,3.4vw,48px)}
+.duvody h3,.pole h3{font-size:18px;line-height:1.3;font-weight:700}
+.duvody p{margin-top:.35em;max-width:46ch}
+
+.mrizka{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--mezera);margin-top:clamp(32px,4vw,56px)}
+.pole{grid-column:span 6;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pole.cele{grid-column:1/-1}
+.plocha{display:grid;place-items:center;padding:clamp(28px,6vw,84px) clamp(22px,6vw,84px);background:#fff}
+.plocha.tma{background:var(--ink)}
+.plocha.omit{background:var(--omitka)}
+.plocha.karta{padding:clamp(18px,4vw,56px);background:var(--omitka)}
+.plocha.karta svg{max-width:560px;box-shadow:0 1px 2px #6b5b3f59,0 10px 22px #6b5b3f40}
+.plocha.karta.rub{background:#c9bda8}
+.plocha.auto{padding:clamp(12px,4vw,56px) clamp(8px,6vw,96px)}
+.pole p{font-size:16px;line-height:1.5;max-width:68ch}
+
+.malo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,64px);align-items:center;background:var(--svetla);padding:clamp(20px,4vw,48px)}
+.zalozka{background:#DAD5CB;padding:9px 9px 0;max-width:420px}
+.zalozka div{background:#fff;display:flex;align-items:center;gap:9px;padding:10px 14px;width:min(100%,250px);font:400 13px/1.2 system-ui,sans-serif;border-radius:8px 8px 0 0}
+.zalozka div span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rada{display:flex;align-items:flex-end;gap:22px;margin-top:26px;font:500 14px/1 var(--mono)}
+.rada div{display:grid;gap:10px;justify-items:start}
+.v16 svg{width:16px;height:16px}.v32 svg{width:32px;height:32px}.v64 svg{width:64px;height:64px}
+.zalozka svg{width:16px;height:16px;flex:none}
+canvas{width:clamp(112px,20vw,224px);height:auto;aspect-ratio:1;image-rendering:pixelated;display:block;background:#fff}
+
+.posuv{background:var(--svetla);padding:clamp(20px,4vw,56px)}
+.posuv label{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:clamp(24px,3vw,40px);font-weight:600}
+#tah{overflow:visible}
+.posuv input{flex:1 1 220px;accent-color:var(--cihla-text);height:44px}
+.rodina{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,4vw,64px);background:var(--omitka);padding:clamp(20px,5vw,72px)}
+.tb{font-family:var(--text);font-weight:600}.tx{font-family:var(--text);font-weight:500}.tm{font-family:var(--mono);font-weight:500}
+
+.zaver{margin-top:clamp(80px,11vw,160px);padding-block:clamp(48px,7vw,104px);background:var(--ink);color:var(--krem)}
+.zaver h2{font-size:clamp(30px,4.4vw,60px);line-height:1.05;letter-spacing:-.03em;max-width:20ch}
+.zaver .sirka>p{max-width:62ch;margin-top:1.3em;font-size:18px}
+.tab{overflow-x:auto;margin-top:clamp(32px,4vw,56px)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:17px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:16px 24px 16px 0;border-top:1.5px solid var(--omitka)}
+tr:last-child>*{border-bottom:1.5px solid var(--omitka)}
+th{font-weight:700}
+tbody th{width:22%}
+.zaver :focus-visible{outline-color:var(--krem)}
+
+@media (max-width:820px){
+  .duvody{grid-template-columns:1fr}
+  .pole{grid-column:1/-1}
+  .velke{min-height:260px}
+  .vyber small{display:none}
+  .rodina{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .lista span{display:none}
+  .lista .sirka{justify-content:space-between}
+  .malo{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="lista" aria-label="Směry loga"><div class="sirka">
+  <a href="#a">A Nový stav</a><a href="#b">B Na míru</a><a href="#c">C Jádro</a><span>návrh loga v1</span>
+</div></nav>
+
+<main>
+<header class="sirka uvod">
+  <h1>Tři směry loga pro rekonstrukce bytů</h1>
+  <p>Každý směr vychází z jiné věci, kterou rekonstrukce bytu opravdu má: z barev ve výkresu, z kóty a z bytového jádra. „{{NAZEV}}“ je pracovní název. Údaje v hranatých závorkách zatím nejsou potvrzené.</p>
+</header>
+
+<div class="sirka"><div class="vyber">
+  <a href="#a">{{A_ZNAK}}<span><b>A Nový stav</b><small>Černé zdi stály. Červená je nová.</small></span></a>
+  <a href="#b">{{B_ZNAK}}<span><b>B Na míru</b><small>Písmeno U, které se natáhne podle místa.</small></span></a>
+  <a href="#c">{{C_ZNAK}}<span><b>C Jádro</b><small>Byt jako jeden tvar kolem jádra.</small></span></a>
+</div></div>
+
+<!-- ================= A ================= -->
+<section class="smer" id="a">
+  <div class="sirka">
+    <h2>A Nový stav</h2>
+    <p class="veta">Černé zdi v bytě už stály. Červená příčka je to, co jsme přidali.</p>
+  </div>
+  <div class="sirka panel"><div class="velke velke-a">{{A_HLAVNI}}</div></div>
+  <div class="sirka">
+    <div class="duvody">
+      <div><h3>Odkud to je</h3><p>Ve výkresech rekonstrukcí se nové konstrukce běžně kreslí červeně a bourané žlutě. Výkres hotového návrhu se jmenuje „nový stav“ a slovo „stav“ už v názvu je.</p></div>
+      <div><h3>Co to umí</h3><p>Zdi se dají vést po okraji čehokoli. Vizitka, auto i obrazovka se tím stanou bytem a cihlová vždy ukáže jednu novou věc.</p></div>
+      <div><h3>Kde je riziko</h3><p>Znak je písmeno U a pointa stojí na slově „stav“. Když se název změní, směr ztratí polovinu smyslu. Rozdělení na dvě barvy také zdůrazní podobnost s jinými firmami na „stav“.</p></div>
+    </div>
+    <div class="mrizka">
+      <div class="pole cele"><h3>V 16 px</h3>
+        <div class="malo"><div>
+          <div class="zalozka"><div>{{A_FAV}}<span>{{NAZEV}}, rekonstrukce bytů</span></div></div>
+          <div class="rada"><div class="v64">{{A_FAV}}64</div><div class="v32">{{A_FAV}}32</div><div class="v16">{{A_FAV}}16</div></div>
+        </div><canvas width="16" height="16" role="img" aria-label="Značka A v 16 px, zvětšené pixely"></canvas></div>
+        <p>Velký obrázek je stejná ikona zvětšená po pixelech. Znak je kreslený přímo na mřížce 16 × 16, takže hrany zůstávají ostré.</p></div>
+      <div class="pole"><h3>Jednobarevně</h3><div class="plocha">{{A_MONO}}</div><p>Bez barvy drží novou příčku úzká spára u pravé zdi.</p></div>
+      <div class="pole"><h3>Inverzně</h3><div class="plocha tma">{{A_INV}}</div></div>
+      <div class="pole"><h3>Vizitka, líc</h3><div class="plocha karta">{{A_LIC}}</div></div>
+      <div class="pole"><h3>Vizitka, rub</h3><div class="plocha karta rub">{{A_RUB}}</div></div>
+      <div class="pole cele"><h3>Auto</h3><div class="plocha omit auto">{{A_AUTO}}</div><p>Zdi běží po obrysu nákladového prostoru, příčka visí ze střechy. Polep je ze dvou barev a dá se vyřezat z fólie.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="smer" id="b">
+  <div class="sirka">
+    <h2>B Na míru</h2>
+    <p class="veta">První písmeno se natáhne přesně podle místa, které dostane. Jako kuchyň do výklenku.</p>
+  </div>
+  <div class="sirka panel"><div class="velke velke-b">{{B_HLAVNI}}</div></div>
+  <div class="sirka">
+    <div class="duvody">
+      <div><h3>Odkud to je</h3><p>Z kóty, čáry s body na koncích, která ve výkresu říká, kolik místa je mezi zdmi. Tady měří vnitřek písmene U.</p></div>
+      <div><h3>Co to umí</h3><p>Logo vždy vyplní celou šířku, od vizitky po ceduli. Číslo u kóty je skutečný rozměr na dané věci, takže každé použití je trochu jiné.</p></div>
+      <div><h3>Kde je riziko</h3><p>Je to hlavně nápis, samotná zkratka je z těch tří nejslabší a tenká kóta se v malém nápisu ztrácí. Pohyblivé logo potřebuje pravidla, jinak ho každá tiskárna natáhne po svém. S jiným názvem se musí překreslit.</p></div>
+    </div>
+    <div class="mrizka">
+      <div class="pole cele"><h3>Zkuste ho natáhnout</h3>
+        <div class="posuv"><svg id="tah" role="img" aria-label="Logo B v nastavitelné šířce"></svg>
+        <label for="sirka">Šířka písmene U<input id="sirka" type="range" min="230" max="1500" value="560"></label></div></div>
+      <div class="pole cele"><h3>V 16 px</h3>
+        <div class="malo"><div>
+          <div class="zalozka"><div>{{B_FAV}}<span>{{NAZEV}}, rekonstrukce bytů</span></div></div>
+          <div class="rada"><div class="v64">{{B_ZNAK}}64</div><div class="v32">{{B_ZNAK}}32</div><div class="v16">{{B_FAV}}16</div></div>
+        </div><canvas width="16" height="16" role="img" aria-label="Značka B v 16 px, zvětšené pixely"></canvas></div>
+        <p>Body na kótě by se v 16 px slily. Nejmenší velikost má proto vlastní, hranatější kresbu.</p></div>
+      <div class="pole"><h3>Jednobarevně</h3><div class="plocha">{{B_MONO}}</div><p>Logo je jednobarevné už v základu.</p></div>
+      <div class="pole"><h3>Inverzně</h3><div class="plocha tma">{{B_INV}}</div></div>
+      <div class="pole"><h3>Vizitka, líc</h3><div class="plocha karta">{{B_LIC}}</div></div>
+      <div class="pole"><h3>Vizitka, rub</h3><div class="plocha karta rub">{{B_RUB}}</div></div>
+      <div class="pole cele"><h3>Auto</h3><div class="plocha omit auto">{{B_AUTO}}</div><p>Rozměr u kóty je spočítaný z nákresu obecné dodávky. Na skutečném voze by se změřil. Celá cihlová karoserie vyjde nejspíš nejdráž.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="smer" id="c">
+  <div class="sirka">
+    <h2>C Jádro</h2>
+    <p class="veta">Byt nakreslený jako jeden tvar. Místnosti drží pohromadě dveřmi a mezi nimi je jádro.</p>
+  </div>
+  <div class="sirka panel"><div class="velke velke-c">{{C_HLAVNI}}</div></div>
+  <div class="sirka">
+    <div class="duvody">
+      <div><h3>Odkud to je</h3><p>Z půdorysu panelákového bytu. Bílé spáry jsou zdi, můstky mezi plochami dveře a cihlová plocha je bytové jádro.</p></div>
+      <div><h3>Co to umí</h3><p>Každá realizace může mít vlastní značku podle svého půdorysu. Víc bytů vedle sebe udělá patro a z patra je vzor na desky nebo ceduli.</p></div>
+      <div><h3>Kde je riziko</h3><p>Bez vysvětlení může působit jako abstraktní čtverec. Kdyby firma jádra nedělala, je potřeba přejmenovat příběh, tvar by obstál dál.</p></div>
+    </div>
+    <div class="mrizka">
+      <div class="pole cele"><h3>Každý byt má svou značku</h3><div class="rodina">{{C_RODINA}}</div><p>První je hlavní značka, další tři jsou ukázkové dispozice, ne skutečné zakázky. Cihlová označuje místnost, o kterou šlo.</p></div>
+      <div class="pole cele"><h3>V 16 px</h3>
+        <div class="malo"><div>
+          <div class="zalozka"><div>{{C_FAV}}<span>{{NAZEV}}, rekonstrukce bytů</span></div></div>
+          <div class="rada"><div class="v64">{{C_FAV}}64</div><div class="v32">{{C_FAV}}32</div><div class="v16">{{C_FAV}}16</div></div>
+        </div><canvas width="16" height="16" role="img" aria-label="Značka C v 16 px, zvětšené pixely"></canvas></div>
+        <p>Zdi mají v 16 px přesně jeden pixel. Na horším displeji dveře splynou, jádro zůstane.</p></div>
+      <div class="pole"><h3>Jednobarevně</h3><div class="plocha">{{C_MONO}}</div></div>
+      <div class="pole"><h3>Inverzně</h3><div class="plocha tma">{{C_INV}}</div><p>Na tmavé jsou místnosti krémové. Cihlová na zelené má kontrast jen 1,6 : 1, proto se nikdy nepotkají bez spáry.</p></div>
+      <div class="pole"><h3>Vizitka, líc</h3><div class="plocha karta">{{C_LIC}}</div></div>
+      <div class="pole"><h3>Vizitka, rub</h3><div class="plocha karta rub">{{C_RUB}}</div></div>
+      <div class="pole cele"><h3>Auto</h3><div class="plocha omit auto">{{C_AUTO}}</div><p>Půdorys pokrývá jen zadní část vozu, přední zůstává v barvě laku.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="zaver"><div class="sirka">
+  <h2>Doporučuju A, pokud název zůstane</h2>
+  <p>Nový stav má nejkratší vysvětlení, nejlépe drží v malé velikosti a barva v něm něco znamená. Když značka dostane jiné jméno, vychází líp C, protože na písmenech vůbec nestojí.</p>
+  <div class="tab" tabindex="0" role="region" aria-label="Srovnání směrů"><table>
+    <thead><tr><td></td><th scope="col">A Nový stav</th><th scope="col">B Na míru</th><th scope="col">C Jádro</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Když se změní název</th><td>Nový znak i příběh</td><td>Překreslit první písmeno, princip zůstane</td><td>Vymění se jen nápis</td></tr>
+      <tr><th scope="row">Ikona v 16 px</th><td>Čitelná beze změny</td><td>Potřebuje vlastní kresbu</td><td>Čitelná, dveře na hraně</td></tr>
+      <tr><th scope="row">Web bez fotek</th><td>Zdi rámují obsah stránky</td><td>Obří nápis přes celou šířku</td><td>Půdorysy u realizací</td></tr>
+      <tr><th scope="row">Polep auta</th><td>Řezaná fólie, dvě barvy</td><td>Celopolep nebo cihlový lak</td><td>Polep zadní části</td></tr>
+    </tbody></table></div>
+  <p>Před použitím je potřeba prověřit vybraný směr v databázích ochranných známek. Tady to udělané není.</p>
+</div></section>
+</main>
+<script>
+(function(){
+  // 16 px ikona vykreslená prohlížečem a zvětšená bez vyhlazení
+  document.querySelectorAll(".malo").forEach(function(m){
+    var s=m.querySelector(".v16 svg").cloneNode(true),c=m.querySelector("canvas"),i=new Image();
+    s.setAttribute("width",16);s.setAttribute("height",16);
+    i.onload=function(){c.getContext("2d").drawImage(i,0,0,16,16)};
+    i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(s));
+  });
+  // natahovací U, stejná konstrukce jako b_u() v sestavit.py
+  var T={{B_T}},H=256,R={{B_R}},W={{B_ZBYTEK_W}},D="{{B_ZBYTEK}}",svg=document.getElementById("tah"),inp=document.getElementById("sirka");
+  function u(w){var ri=R-T*.62,b=H-T*.9,k=R*.36;
+    return "M0 0H"+T+"V"+(b-ri)+"Q"+T+" "+b+" "+(T+ri)+" "+b+"H"+(w-T-ri)+"Q"+(w-T)+" "+b+" "+(w-T)+" "+(b-ri)+"V0H"+w+"V"+(H-R)+
+    "C"+w+" "+(H-k)+" "+(w-k)+" "+H+" "+(w-R)+" "+H+"H"+R+"C"+k+" "+H+" 0 "+(H-k)+" 0 "+(H-R)+"Z"}
+  function kresli(){var w=+inp.value,y=88,r=13,a=T+17.5,b=w-T-17.5;
+    svg.setAttribute("viewBox","0 0 "+(1500+25+W)+" 256");
+    svg.innerHTML='<g fill="#C8502B"><path d="'+u(w)+'"/><circle cx="'+a+'" cy="'+y+'" r="'+r+'"/><circle cx="'+b+'" cy="'+y+'" r="'+r+'"/><path d="M'+a+' '+(y-4.5)+'H'+b+'v9H'+a+'z"/><path transform="translate('+(w+25)+' 0)" d="'+D+'"/></g>'}
+  inp.addEventListener("input",kresli);kresli();
+})();
+</script>
+</body>
+</html>
