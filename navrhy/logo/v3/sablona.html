@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Švýcarský minimalismus, logo v3</title>
+<meta name="description" content="Pracovní návrh: šest směrů loga ve stylu švýcarského minimalismu.">
+<link rel="icon" href="{{FAVICON}}">
+<style>
+{{PISMA}}
+:root{--ink:#141210;--cihla:#D9431E;--cihla-text:#B53312;--seda:#ECEAE6;--okraj:clamp(16px,4.2vw,60px);--g:clamp(12px,1.7vw,24px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.45 IT,"Helvetica Neue",Arial,sans-serif}
+svg{display:block;width:100%;height:auto}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+b,h1,h2{font-weight:700}
+h1,h2{letter-spacing:-.04em;line-height:.98}
+:focus-visible{outline:3px solid var(--cihla-text);outline-offset:3px}
+.lista{position:sticky;top:0;z-index:5;background:#fff;overflow-x:auto;scrollbar-width:none}
+.lista div{display:flex;gap:clamp(16px,2.4vw,36px);padding-inline:var(--okraj);max-width:1480px;margin:auto}
+.lista a{min-height:54px;display:inline-flex;align-items:center;color:inherit;text-decoration:none;font-weight:700;white-space:nowrap}
+.lista a:hover{color:var(--cihla-text)}
+.obal{max-width:1480px;margin:auto;padding-inline:var(--okraj)}
+.mr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.uvod{padding-block:clamp(36px,7vw,110px) clamp(48px,8vw,130px)}
+h1{grid-column:1/-1;font-size:clamp(46px,10.6vw,164px);margin-left:-.05em}
+.uvod p{grid-column:7/-1;margin-top:clamp(28px,4vw,64px);max-width:36em;font-size:clamp(18px,1.5vw,22px)}
+.prehled{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g)}
+.prehled a{color:inherit;text-decoration:none;font-weight:700;display:grid;gap:18px}
+.prehled svg{padding-right:22%}
+.prehled a:hover{color:var(--cihla-text)}
+.smer{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding-top:clamp(90px,12vw,200px)}
+.smer h2{grid-column:1/7;font-size:clamp(40px,5.6vw,88px)}
+.veta{grid-column:7/-1;font-size:clamp(20px,2vw,30px);line-height:1.2;letter-spacing:-.015em;font-weight:700;max-width:22em;text-wrap:balance}
+.logo-p{grid-column:1/-1;padding-block:clamp(30px,6vw,104px) clamp(48px,8vw,130px)}
+.logo-p svg{max-height:320px;width:auto;max-width:100%}
+.plakat{grid-column:1/7;align-self:start;outline:1px solid #d6d3cd}
+.pravy{grid-column:7/-1;display:flex;flex-direction:column;gap:clamp(24px,3vw,48px)}
+.texty{display:grid;gap:1em;max-width:34em}
+.karta{background:var(--seda);padding:clamp(20px,4.4vw,68px);margin-top:auto}
+.male{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.male span{font-size:16px;margin-left:auto}
+.mono{grid-column:span 4;display:grid;place-items:center start;padding:clamp(24px,3.4vw,52px) clamp(18px,2.4vw,36px);background:var(--seda)}
+.mono svg{max-height:86px;width:auto;max-width:100%}
+.inv{background:var(--ink)}.cih{background:var(--cihla)}
+.pisma{padding-top:clamp(100px,13vw,210px)}
+.pisma h2,.zaver h2{font-size:clamp(40px,5.6vw,88px)}
+.pisma ul{margin-top:clamp(28px,4vw,60px)}
+.pisma li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:baseline;border-top:2px solid var(--ink);padding:10px 0 22px}
+.pisma li span{grid-column:1/7;font-size:clamp(44px,6.4vw,100px);line-height:1.1;font-weight:700;letter-spacing:-.04em}
+.pisma li p{grid-column:7/10;font-size:21px;font-weight:700}
+.pisma li small{grid-column:10/-1;font-size:16px;line-height:1.4}
+.zaver{padding-block:clamp(100px,13vw,210px) clamp(70px,9vw,140px)}
+.zaver h2{grid-column:1/7}.zaver div{grid-column:7/-1;display:grid;gap:1em;max-width:36em}
+@media (max-width:820px){
+  .uvod p,.smer h2,.veta,.plakat,.pravy,.zaver h2,.zaver div{grid-column:1/-1}
+  .prehled{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
+  .mono{grid-column:1/-1}.pisma li span,.pisma li p,.pisma li small{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="lista" aria-label="Směry"><div>{{NAVI}}<a href="#pisma">Písma</a></div></nav>
+<main class="obal">
+<header class="mr uvod"><h1>Švýcarský minimalismus</h1>
+<p>Šest směrů podle jednoho pravidla: černá, bílá, cihlová, jedno písmo a co nejméně tvarů. Cihlová je oproti první verzi čistší, aby na bílé obstála sama. „{{NAZEV}}“ je pracovní název.</p></header>
+<div class="prehled">{{PREHLED}}</div>
+{{SEKCE}}
+<section class="pisma" id="pisma"><h2>Pět grotesků</h2><ul>{{VZORNIK}}</ul></section>
+<section class="mr zaver"><h2>Vzal bych M</h2><div>
+<p>Metr má nejkratší cestu od tvaru k významu, přežije změnu názvu a v 16 px je pořád stejný. Druhý v pořadí je N Příčka, hlavně kvůli plakátu a webu, kde posunutá zeď sama dělí stránku.</p>
+<p>Tenhle styl je chladnější než první verze. Teplo by musely dodat fotky, texty a materiály. Pokud fotky nebudou, dá se bílá vyměnit za krémovou.</p>
+<p>Podobnost s existujícími značkami prověřená není.</p></div></section>
+</main>
+</body>
+</html>
